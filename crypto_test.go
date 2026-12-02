@@ -128,6 +128,20 @@ func TestProbeVariants(t *testing.T) {
 	check(t, "both: other key served", res.OtherKeyCert, boolPtr(true))
 	check(t, "both: other key is the RSA leaf", res.OtherKeyCertFingerprint, fingerprint(rsaCert.Leaf))
 	check(t, "both: other chain kept", len(res.otherChain), 2)
+	check(t, "both: other chain verified to the anchor", res.otherVerified, []*x509.Certificate{rsaCert.Leaf, ca.cert})
+
+	// A second chain that does not verify (its CA is not trusted) is
+	// still reported, with no path and no finding of its own.
+	rogue := newTestCA(t, "rogue")
+	mixed := variantServer(t, d, "192.0.2.25", &tls.Config{
+		Certificates: []tls.Certificate{ec, rsaLeaf(t, rogue, 2048, host)},
+		MinVersion:   tls.VersionTLS12,
+		CipherSuites: append(append([]uint16{}, ecdheECDSASuites...), ecdheRSASuites...),
+	})
+	untrusted := probeMain(t, d, mixed, host)
+	check(t, "untrusted other chain: served", untrusted.OtherKeyCert, boolPtr(true))
+	check(t, "untrusted other chain: no path", untrusted.otherVerified == nil, true)
+	check(t, "untrusted other chain: main verdict untouched", untrusted.Chain, ChainValid)
 	check(t, "both: ML-KEM-1024 accepted", res.MLKEM1024, boolPtr(true))
 	check(t, "both: ML-KEM-1024 group", res.MLKEM1024Group, "SecP384r1MLKEM1024")
 	check(t, "both: chain id", len(res.ChainID), 16)

@@ -348,7 +348,10 @@ func TestCrypto_CapturedFacts(t *testing.T) {
 	check(t, "cloudflare: verified path ends at a self-signed anchor", cf.Certificates[anchor[len(anchor)-1]].SelfSigned, true)
 	check(t, "cloudflare: static RSA is info", contains(reportCodes(cf), "info:tls_static_rsa_kex"), true)
 	check(t, "cloudflare: no post-quantum finding", contains(reportCodes(cf), "tls_kex_not_pq"), false)
-	check(t, "cloudflare: the anchor's key", cf.Crypto.Web.AnchorKeys, []string{cf.Certificates[anchor[len(anchor)-1]].Key})
+	check(t, "cloudflare: both chains' anchors", cf.Crypto.Web.AnchorKeys, []string{"ECDSA P-384", "RSA 4096"})
+	check(t, "cloudflare: the main chain's anchor is among them", contains(cf.Crypto.Web.AnchorKeys, cf.Certificates[anchor[len(anchor)-1]].Key), true)
+	otherPath := cf.Chains[cf.otherChainID(a.OtherKeyCertFingerprint)].Verified
+	check(t, "cloudflare: the RSA chain verified to its own anchor", cf.Certificates[otherPath[len(otherPath)-1]].Key, "RSA 4096")
 	check(t, "cloudflare: cipher suites listed", cf.Crypto.Web.Ciphers, []string{a.Cipher})
 	check(t, "cloudflare: chain to the root", cf.DNSSEC.Zones[len(cf.DNSSEC.Zones)-1].Zone, ".")
 

@@ -1,6 +1,6 @@
 {
-  "version": "9930cb7730bc5cd21f136cf2700d164401fffa18-dirty",
-  "timestamp": "2026-12-02T19:55:46Z",
+  "version": "8ea390817b4ed589c4b8c00d514b1a2b37200558-dirty",
+  "timestamp": "2026-12-02T20:57:13Z",
   "domain": "nominet.co.uk",
   "resolver": "system",
   "families": [
@@ -26,9 +26,9 @@
         "status": "ok",
         "trust": "secure",
         "records": [
-          "2606:4700:7::a29f:872a",
           "2a01:618:8009:0:91a:97c:7a3:922c",
-          "2606:4700:7::a29f:862a"
+          "2606:4700:7::a29f:862a",
+          "2606:4700:7::a29f:872a"
         ]
       },
       "MX": {
@@ -47,8 +47,8 @@
         "status": "ok",
         "trust": "secure",
         "records": [
-          "ca3-78a623e66408463b8ade872cf0315f71",
-          "v=spf1 -all"
+          "v=spf1 -all",
+          "ca3-78a623e66408463b8ade872cf0315f71"
         ]
       }
     },
@@ -57,8 +57,8 @@
         "status": "ok",
         "trust": "insecure",
         "records": [
-          "162.159.134.42",
-          "162.159.135.42"
+          "162.159.135.42",
+          "162.159.134.42"
         ],
         "cname": [
           "nominet.hosting.kinsta.cloud."
@@ -68,8 +68,8 @@
         "status": "ok",
         "trust": "insecure",
         "records": [
-          "2606:4700:7::a29f:872a",
-          "2606:4700:7::a29f:862a"
+          "2606:4700:7::a29f:862a",
+          "2606:4700:7::a29f:872a"
         ],
         "cname": [
           "nominet.hosting.kinsta.cloud."
@@ -198,12 +198,12 @@
       "curt.ns.cloudflare.com.",
       "dee.ns.cloudflare.com."
     ],
-    "parent_server": "nsc.nic.uk",
+    "parent_server": "dns1.nic.uk",
     "child_ns": [
       "curt.ns.cloudflare.com.",
       "dee.ns.cloudflare.com."
     ],
-    "child_server": "dee.ns.cloudflare.com"
+    "child_server": "curt.ns.cloudflare.com"
   },
   "web": {
     "apex": {
@@ -265,7 +265,7 @@
             "alpn": "h3",
             "tls_version": "TLS 1.3",
             "server_addr": "162.159.134.42:443",
-            "handshake_ms": 23,
+            "handshake_ms": 22,
             "key_exchange": "X25519MLKEM768",
             "cert_key": "ECDSA P-256",
             "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
@@ -279,75 +279,6 @@
         }
       ],
       "ipv6": [
-        {
-          "ip": "2606:4700:7::a29f:872a",
-          "80": "open",
-          "443": "open",
-          "http": {
-            "status": 301,
-            "location": "https://nominet.co.uk/",
-            "server": "cloudflare",
-            "hsts": {
-              "max_age": 63072000,
-              "include_subdomains": false,
-              "preload": false
-            },
-            "alt_svc": "h3=\":443\"; ma=86400"
-          },
-          "https": {
-            "status": 301,
-            "location": "https://nominet.uk/",
-            "server": "cloudflare",
-            "hsts": {
-              "max_age": 0,
-              "include_subdomains": false,
-              "preload": false
-            },
-            "alt_svc": "h3=\":443\"; ma=86400"
-          },
-          "tls": {
-            "chain": "valid",
-            "chain_problems": [],
-            "version": "TLS 1.3",
-            "cipher": "TLS_AES_128_GCM_SHA256",
-            "tls10": true,
-            "tls11": true,
-            "key_exchange": "X25519MLKEM768",
-            "static_rsa_kex": false,
-            "other_key_cert": false,
-            "mlkem1024": false,
-            "cert": {
-              "subject": "nominet.co.uk",
-              "issuer": "WE1",
-              "not_before": "2026-10-08T10:52:11Z",
-              "not_after": "2027-01-06T11:52:07Z",
-              "days_remaining": 34,
-              "covers_apex": true,
-              "covers_www": true,
-              "wildcard": true,
-              "key": "ECDSA P-256",
-              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
-            },
-            "chain_length": 3,
-            "chain_id": "8478b6eb3d4bcf93"
-          },
-          "quic": {
-            "supported": true,
-            "alpn": "h3",
-            "tls_version": "TLS 1.3",
-            "server_addr": "[2606:4700:7::a29f:872a]:443",
-            "handshake_ms": 27,
-            "key_exchange": "X25519MLKEM768",
-            "cert_key": "ECDSA P-256",
-            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
-          },
-          "http_versions": {
-            "http1_1": true,
-            "http2": true,
-            "http3": true,
-            "h3_advertised": true
-          }
-        },
         {
           "ip": "2a01:618:8009:0:91a:97c:7a3:922c",
           "80": "open",
@@ -427,7 +358,7 @@
             "alpn": "h3",
             "tls_version": "TLS 1.3",
             "server_addr": "[2606:4700:7::a29f:862a]:443",
-            "handshake_ms": 32,
+            "handshake_ms": 31,
             "key_exchange": "X25519MLKEM768",
             "cert_key": "ECDSA P-256",
             "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
@@ -438,19 +369,14 @@
             "http3": true,
             "h3_advertised": true
           }
-        }
-      ],
-      "cert_consistent": true
-    },
-    "www": {
-      "ipv4": [
+        },
         {
-          "ip": "162.159.134.42",
+          "ip": "2606:4700:7::a29f:872a",
           "80": "open",
           "443": "open",
           "http": {
             "status": 301,
-            "location": "https://www.nominet.co.uk/",
+            "location": "https://nominet.co.uk/",
             "server": "cloudflare",
             "hsts": {
               "max_age": 63072000,
@@ -500,8 +426,8 @@
             "supported": true,
             "alpn": "h3",
             "tls_version": "TLS 1.3",
-            "server_addr": "162.159.134.42:443",
-            "handshake_ms": 27,
+            "server_addr": "[2606:4700:7::a29f:872a]:443",
+            "handshake_ms": 25,
             "key_exchange": "X25519MLKEM768",
             "cert_key": "ECDSA P-256",
             "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
@@ -512,7 +438,12 @@
             "http3": true,
             "h3_advertised": true
           }
-        },
+        }
+      ],
+      "cert_consistent": true
+    },
+    "www": {
+      "ipv4": [
         {
           "ip": "162.159.135.42",
           "80": "open",
@@ -570,7 +501,7 @@
             "alpn": "h3",
             "tls_version": "TLS 1.3",
             "server_addr": "162.159.135.42:443",
-            "handshake_ms": 39,
+            "handshake_ms": 25,
             "key_exchange": "X25519MLKEM768",
             "cert_key": "ECDSA P-256",
             "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
@@ -581,11 +512,9 @@
             "http3": true,
             "h3_advertised": true
           }
-        }
-      ],
-      "ipv6": [
+        },
         {
-          "ip": "2606:4700:7::a29f:872a",
+          "ip": "162.159.134.42",
           "80": "open",
           "443": "open",
           "http": {
@@ -640,8 +569,8 @@
             "supported": true,
             "alpn": "h3",
             "tls_version": "TLS 1.3",
-            "server_addr": "[2606:4700:7::a29f:872a]:443",
-            "handshake_ms": 41,
+            "server_addr": "162.159.134.42:443",
+            "handshake_ms": 31,
             "key_exchange": "X25519MLKEM768",
             "cert_key": "ECDSA P-256",
             "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
@@ -652,7 +581,9 @@
             "http3": true,
             "h3_advertised": true
           }
-        },
+        }
+      ],
+      "ipv6": [
         {
           "ip": "2606:4700:7::a29f:862a",
           "80": "open",
@@ -710,7 +641,76 @@
             "alpn": "h3",
             "tls_version": "TLS 1.3",
             "server_addr": "[2606:4700:7::a29f:862a]:443",
-            "handshake_ms": 28,
+            "handshake_ms": 29,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        },
+        {
+          "ip": "2606:4700:7::a29f:872a",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.nominet.co.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 63072000,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://nominet.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 0,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": false,
+            "cert": {
+              "subject": "nominet.co.uk",
+              "issuer": "WE1",
+              "not_before": "2026-10-08T10:52:11Z",
+              "not_after": "2027-01-06T11:52:07Z",
+              "days_remaining": 34,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+            },
+            "chain_length": 3,
+            "chain_id": "8478b6eb3d4bcf93"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700:7::a29f:872a]:443",
+            "handshake_ms": 35,
             "key_exchange": "X25519MLKEM768",
             "cert_key": "ECDSA P-256",
             "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
@@ -972,10 +972,10 @@
   },
   "wildcard": {
     "status": "absent",
-    "determined_by": "the random name yuoivhzkexrk is denied",
+    "determined_by": "the random name pminfdvspnmk is denied",
     "probes": [
       {
-        "label": "yuoivhzkexrk",
+        "label": "pminfdvspnmk",
         "status": "denied",
         "addresses": []
       }
@@ -1142,5 +1142,5 @@
     }
   ],
   "ok": true,
-  "elapsed_ms": 2149
+  "elapsed_ms": 2246
 }

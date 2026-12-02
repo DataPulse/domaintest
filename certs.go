@@ -77,7 +77,7 @@ func registerCertificates(rep *Report) {
 				continue
 			}
 			rep.addChain(a.TLS.chain, a.TLS.verified)
-			rep.addChain(a.TLS.otherChain, nil)
+			rep.addChain(a.TLS.otherChain, a.TLS.otherVerified)
 		}
 	}
 	if rep.Mail != nil && rep.Mail.MTASTS != nil {

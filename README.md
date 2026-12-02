@@ -542,7 +542,7 @@ null.
     "static_rsa_kex": true,
     "leaf_keys": ["ECDSA P-256", "RSA 2048"],
     "chain_keys": ["ECDSA P-256", "ECDSA P-384", "RSA 2048", "RSA 4096"],
-    "anchor_keys": ["ECDSA P-384"],
+    "anchor_keys": ["ECDSA P-384", "RSA 4096"],
     "signatures": ["ECDSA-SHA256", "ECDSA-SHA384", "SHA256-RSA"]
   },
   "quic": {"key_exchange": ["X25519MLKEM768"], "pq_key_exchange": true, "leaf_keys": ["ECDSA P-256"]},
@@ -798,7 +798,10 @@ its issuer signed it with: `SHA256-RSA`, `ECDSA-SHA384`), `ca` and
 without DNS names). `chains`, keyed by the `chain_id` each address and the
 MTA-STS section carry, lists fingerprints: `served` is what the server
 sent, in order, and `verified` is the path the verifier built from the
-leaf to a trust anchor, or null when no path verified.
+leaf to a trust anchor, or null when no path verified. The chain of the
+other-key handshake is verified as served: no missing intermediate is
+fetched for it, and one that does not verify has a null path and raises
+no finding of its own.
 
 ```json
 "certificates": {

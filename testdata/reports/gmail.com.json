@@ -1,6 +1,6 @@
 {
-  "version": "9930cb7730bc5cd21f136cf2700d164401fffa18-dirty",
-  "timestamp": "2026-12-02T19:55:45Z",
+  "version": "8ea390817b4ed589c4b8c00d514b1a2b37200558-dirty",
+  "timestamp": "2026-12-02T20:57:12Z",
   "domain": "gmail.com",
   "resolver": "system",
   "families": [
@@ -19,20 +19,20 @@
         "status": "ok",
         "trust": "insecure",
         "records": [
+          "173.194.112.19",
           "173.194.112.18",
-          "173.194.112.83",
           "173.194.112.17",
-          "173.194.112.19"
+          "173.194.112.83"
         ]
       },
       "AAAA": {
         "status": "ok",
         "trust": "insecure",
         "records": [
-          "2607:f8b0:4023:141f::11",
-          "2607:f8b0:4023:141f::53",
           "2607:f8b0:4023:141f::13",
-          "2607:f8b0:4023:141f::12"
+          "2607:f8b0:4023:141f::12",
+          "2607:f8b0:4023:141f::11",
+          "2607:f8b0:4023:141f::53"
         ]
       },
       "MX": {
@@ -40,31 +40,31 @@
         "trust": "insecure",
         "records": [
           "40 alt4.gmail-smtp-in.l.google.com.",
-          "5 gmail-smtp-in.l.google.com.",
           "30 alt3.gmail-smtp-in.l.google.com.",
-          "10 alt1.gmail-smtp-in.l.google.com.",
-          "20 alt2.gmail-smtp-in.l.google.com."
+          "20 alt2.gmail-smtp-in.l.google.com.",
+          "5 gmail-smtp-in.l.google.com.",
+          "10 alt1.gmail-smtp-in.l.google.com."
         ]
       },
       "NS": {
         "status": "ok",
         "trust": "insecure",
         "records": [
-          "ns2.google.com.",
           "ns4.google.com.",
           "ns3.google.com.",
-          "ns1.google.com."
+          "ns1.google.com.",
+          "ns2.google.com."
         ]
       },
       "TXT": {
         "status": "ok",
         "trust": "insecure",
         "records": [
-          "yahoo-verification-key=dKYwfVbaxatmcXiXy6LDAxMRirqpOq5tj98iJv9qWVk=",
-          "globalsign-smime-dv=CDYX+XFHUw2wml6/Gb8+59BsH31KzUr6c1l2BPvqKX8=",
+          "_n365txknyxaxmmyyn7czzugzuiap479",
           "v=spf1 redirect=_spf.google.com",
+          "globalsign-smime-dv=CDYX+XFHUw2wml6/Gb8+59BsH31KzUr6c1l2BPvqKX8=",
           "yahoo-verification-key=+eZwIPSgRxkAUzDtqT8Qhk+j4A1JF6V/wtGoyGTkELY=",
-          "_n365txknyxaxmmyyn7czzugzuiap479"
+          "yahoo-verification-key=dKYwfVbaxatmcXiXy6LDAxMRirqpOq5tj98iJv9qWVk="
         ]
       }
     },
@@ -80,10 +80,10 @@
         "status": "ok",
         "trust": "insecure",
         "records": [
-          "2607:f8b0:4023:1419::53",
           "2607:f8b0:4023:1419::12",
-          "2607:f8b0:4023:1419::11",
-          "2607:f8b0:4023:1419::13"
+          "2607:f8b0:4023:1419::13",
+          "2607:f8b0:4023:1419::53",
+          "2607:f8b0:4023:1419::11"
         ]
       }
     },
@@ -106,183 +106,18 @@
       "ns3.google.com.",
       "ns4.google.com."
     ],
-    "parent_server": "c.gtld-servers.net",
+    "parent_server": "k.gtld-servers.net",
     "child_ns": [
       "ns1.google.com.",
       "ns2.google.com.",
       "ns3.google.com.",
       "ns4.google.com."
     ],
-    "child_server": "ns4.google.com"
+    "child_server": "ns3.google.com"
   },
   "web": {
     "apex": {
       "ipv4": [
-        {
-          "ip": "173.194.112.18",
-          "80": "open",
-          "443": "open",
-          "http": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe"
-          },
-          "https": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe",
-            "alt_svc": "clear"
-          },
-          "tls": {
-            "chain": "valid",
-            "chain_problems": [],
-            "version": "TLS 1.3",
-            "cipher": "TLS_AES_128_GCM_SHA256",
-            "tls10": true,
-            "tls11": true,
-            "key_exchange": "X25519MLKEM768",
-            "static_rsa_kex": false,
-            "other_key_cert": false,
-            "mlkem1024": true,
-            "mlkem1024_group": "MLKEM1024",
-            "cert": {
-              "subject": "gmail.com",
-              "issuer": "WE2",
-              "not_before": "2026-11-03T08:28:35Z",
-              "not_after": "2027-01-26T08:28:34Z",
-              "days_remaining": 54,
-              "covers_apex": true,
-              "covers_www": true,
-              "wildcard": true,
-              "key": "ECDSA P-256",
-              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
-            },
-            "chain_length": 3,
-            "chain_id": "4446ffd265e3bb1c"
-          },
-          "quic": {
-            "supported": false,
-            "handshake_ms": 42,
-            "reason": "transport_error",
-            "error": "NO_ERROR (remote): 218:Reject connection"
-          },
-          "http_versions": {
-            "http1_1": true,
-            "http2": true,
-            "http3": false,
-            "h3_advertised": false
-          }
-        },
-        {
-          "ip": "173.194.112.83",
-          "80": "open",
-          "443": "open",
-          "http": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe"
-          },
-          "https": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe",
-            "alt_svc": "clear"
-          },
-          "tls": {
-            "chain": "valid",
-            "chain_problems": [],
-            "version": "TLS 1.3",
-            "cipher": "TLS_AES_128_GCM_SHA256",
-            "tls10": true,
-            "tls11": true,
-            "key_exchange": "X25519MLKEM768",
-            "static_rsa_kex": false,
-            "other_key_cert": false,
-            "mlkem1024": true,
-            "mlkem1024_group": "MLKEM1024",
-            "cert": {
-              "subject": "gmail.com",
-              "issuer": "WE2",
-              "not_before": "2026-11-03T08:28:35Z",
-              "not_after": "2027-01-26T08:28:34Z",
-              "days_remaining": 54,
-              "covers_apex": true,
-              "covers_www": true,
-              "wildcard": true,
-              "key": "ECDSA P-256",
-              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
-            },
-            "chain_length": 3,
-            "chain_id": "4446ffd265e3bb1c"
-          },
-          "quic": {
-            "supported": false,
-            "handshake_ms": 32,
-            "reason": "transport_error",
-            "error": "NO_ERROR (remote): 218:Reject connection"
-          },
-          "http_versions": {
-            "http1_1": true,
-            "http2": true,
-            "http3": false,
-            "h3_advertised": false
-          }
-        },
-        {
-          "ip": "173.194.112.17",
-          "80": "open",
-          "443": "open",
-          "http": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe"
-          },
-          "https": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe",
-            "alt_svc": "clear"
-          },
-          "tls": {
-            "chain": "valid",
-            "chain_problems": [],
-            "version": "TLS 1.3",
-            "cipher": "TLS_AES_128_GCM_SHA256",
-            "tls10": true,
-            "tls11": true,
-            "key_exchange": "X25519MLKEM768",
-            "static_rsa_kex": false,
-            "other_key_cert": false,
-            "mlkem1024": true,
-            "mlkem1024_group": "MLKEM1024",
-            "cert": {
-              "subject": "gmail.com",
-              "issuer": "WE2",
-              "not_before": "2026-11-03T08:28:35Z",
-              "not_after": "2027-01-26T08:28:34Z",
-              "days_remaining": 54,
-              "covers_apex": true,
-              "covers_www": true,
-              "wildcard": true,
-              "key": "ECDSA P-256",
-              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
-            },
-            "chain_length": 3,
-            "chain_id": "4446ffd265e3bb1c"
-          },
-          "quic": {
-            "supported": false,
-            "handshake_ms": 46,
-            "reason": "transport_error",
-            "error": "NO_ERROR (remote): 218:Reject connection"
-          },
-          "http_versions": {
-            "http1_1": true,
-            "http2": true,
-            "http3": false,
-            "h3_advertised": false
-          }
-        },
         {
           "ip": "173.194.112.19",
           "80": "open",
@@ -337,119 +172,174 @@
             "http3": false,
             "h3_advertised": false
           }
+        },
+        {
+          "ip": "173.194.112.18",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe",
+            "alt_svc": "clear"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": true,
+            "mlkem1024_group": "MLKEM1024",
+            "cert": {
+              "subject": "gmail.com",
+              "issuer": "WE2",
+              "not_before": "2026-11-03T08:28:35Z",
+              "not_after": "2027-01-26T08:28:34Z",
+              "days_remaining": 54,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
+            },
+            "chain_length": 3,
+            "chain_id": "4446ffd265e3bb1c"
+          },
+          "quic": {
+            "supported": false,
+            "handshake_ms": 27,
+            "reason": "transport_error",
+            "error": "NO_ERROR (remote): 218:Reject connection"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": false,
+            "h3_advertised": false
+          }
+        },
+        {
+          "ip": "173.194.112.17",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe",
+            "alt_svc": "clear"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": true,
+            "mlkem1024_group": "MLKEM1024",
+            "cert": {
+              "subject": "gmail.com",
+              "issuer": "WE2",
+              "not_before": "2026-11-03T08:28:35Z",
+              "not_after": "2027-01-26T08:28:34Z",
+              "days_remaining": 54,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
+            },
+            "chain_length": 3,
+            "chain_id": "4446ffd265e3bb1c"
+          },
+          "quic": {
+            "supported": false,
+            "handshake_ms": 28,
+            "reason": "transport_error",
+            "error": "NO_ERROR (remote): 218:Reject connection"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": false,
+            "h3_advertised": false
+          }
+        },
+        {
+          "ip": "173.194.112.83",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe",
+            "alt_svc": "clear"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": true,
+            "mlkem1024_group": "MLKEM1024",
+            "cert": {
+              "subject": "gmail.com",
+              "issuer": "WE2",
+              "not_before": "2026-11-03T08:28:35Z",
+              "not_after": "2027-01-26T08:28:34Z",
+              "days_remaining": 54,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
+            },
+            "chain_length": 3,
+            "chain_id": "4446ffd265e3bb1c"
+          },
+          "quic": {
+            "supported": false,
+            "handshake_ms": 24,
+            "reason": "transport_error",
+            "error": "NO_ERROR (remote): 218:Reject connection"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": false,
+            "h3_advertised": false
+          }
         }
       ],
       "ipv6": [
-        {
-          "ip": "2607:f8b0:4023:141f::11",
-          "80": "open",
-          "443": "open",
-          "http": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe"
-          },
-          "https": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe",
-            "alt_svc": "clear"
-          },
-          "tls": {
-            "chain": "valid",
-            "chain_problems": [],
-            "version": "TLS 1.3",
-            "cipher": "TLS_AES_128_GCM_SHA256",
-            "tls10": true,
-            "tls11": true,
-            "key_exchange": "X25519MLKEM768",
-            "static_rsa_kex": false,
-            "other_key_cert": false,
-            "mlkem1024": true,
-            "mlkem1024_group": "MLKEM1024",
-            "cert": {
-              "subject": "gmail.com",
-              "issuer": "WE2",
-              "not_before": "2026-11-03T08:28:35Z",
-              "not_after": "2027-01-26T08:28:34Z",
-              "days_remaining": 54,
-              "covers_apex": true,
-              "covers_www": true,
-              "wildcard": true,
-              "key": "ECDSA P-256",
-              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
-            },
-            "chain_length": 3,
-            "chain_id": "4446ffd265e3bb1c"
-          },
-          "quic": {
-            "supported": false,
-            "handshake_ms": 32,
-            "reason": "transport_error",
-            "error": "NO_ERROR (remote): 218:Reject connection"
-          },
-          "http_versions": {
-            "http1_1": true,
-            "http2": true,
-            "http3": false,
-            "h3_advertised": false
-          }
-        },
-        {
-          "ip": "2607:f8b0:4023:141f::53",
-          "80": "open",
-          "443": "open",
-          "http": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe"
-          },
-          "https": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe",
-            "alt_svc": "clear"
-          },
-          "tls": {
-            "chain": "valid",
-            "chain_problems": [],
-            "version": "TLS 1.3",
-            "cipher": "TLS_AES_128_GCM_SHA256",
-            "tls10": true,
-            "tls11": true,
-            "key_exchange": "X25519MLKEM768",
-            "static_rsa_kex": false,
-            "other_key_cert": false,
-            "mlkem1024": true,
-            "mlkem1024_group": "MLKEM1024",
-            "cert": {
-              "subject": "gmail.com",
-              "issuer": "WE2",
-              "not_before": "2026-11-03T08:28:35Z",
-              "not_after": "2027-01-26T08:28:34Z",
-              "days_remaining": 54,
-              "covers_apex": true,
-              "covers_www": true,
-              "wildcard": true,
-              "key": "ECDSA P-256",
-              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
-            },
-            "chain_length": 3,
-            "chain_id": "4446ffd265e3bb1c"
-          },
-          "quic": {
-            "supported": false,
-            "handshake_ms": 43,
-            "reason": "transport_error",
-            "error": "NO_ERROR (remote): 218:Reject connection"
-          },
-          "http_versions": {
-            "http1_1": true,
-            "http2": true,
-            "http3": false,
-            "h3_advertised": false
-          }
-        },
         {
           "ip": "2607:f8b0:4023:141f::13",
           "80": "open",
@@ -549,7 +439,117 @@
           },
           "quic": {
             "supported": false,
-            "handshake_ms": 40,
+            "handshake_ms": 45,
+            "reason": "transport_error",
+            "error": "NO_ERROR (remote): 218:Reject connection"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": false,
+            "h3_advertised": false
+          }
+        },
+        {
+          "ip": "2607:f8b0:4023:141f::11",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe",
+            "alt_svc": "clear"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": true,
+            "mlkem1024_group": "MLKEM1024",
+            "cert": {
+              "subject": "gmail.com",
+              "issuer": "WE2",
+              "not_before": "2026-11-03T08:28:35Z",
+              "not_after": "2027-01-26T08:28:34Z",
+              "days_remaining": 54,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
+            },
+            "chain_length": 3,
+            "chain_id": "4446ffd265e3bb1c"
+          },
+          "quic": {
+            "supported": false,
+            "handshake_ms": 26,
+            "reason": "transport_error",
+            "error": "NO_ERROR (remote): 218:Reject connection"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": false,
+            "h3_advertised": false
+          }
+        },
+        {
+          "ip": "2607:f8b0:4023:141f::53",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe",
+            "alt_svc": "clear"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": true,
+            "mlkem1024_group": "MLKEM1024",
+            "cert": {
+              "subject": "gmail.com",
+              "issuer": "WE2",
+              "not_before": "2026-11-03T08:28:35Z",
+              "not_after": "2027-01-26T08:28:34Z",
+              "days_remaining": 54,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "f519876c5a1e562c08c8abb7a5786fdca13bc3ac8eb6d5dfc4fec3f21ff4da15"
+            },
+            "chain_length": 3,
+            "chain_id": "4446ffd265e3bb1c"
+          },
+          "quic": {
+            "supported": false,
+            "handshake_ms": 34,
             "reason": "transport_error",
             "error": "NO_ERROR (remote): 218:Reject connection"
           },
@@ -609,7 +609,7 @@
           },
           "quic": {
             "supported": false,
-            "handshake_ms": 32,
+            "handshake_ms": 19,
             "reason": "transport_error",
             "error": "NO_ERROR (remote): 218:Reject connection"
           },
@@ -622,61 +622,6 @@
         }
       ],
       "ipv6": [
-        {
-          "ip": "2607:f8b0:4023:1419::53",
-          "80": "open",
-          "443": "open",
-          "http": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe"
-          },
-          "https": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe",
-            "alt_svc": "clear"
-          },
-          "tls": {
-            "chain": "valid",
-            "chain_problems": [],
-            "version": "TLS 1.3",
-            "cipher": "TLS_AES_128_GCM_SHA256",
-            "tls10": true,
-            "tls11": true,
-            "key_exchange": "X25519MLKEM768",
-            "static_rsa_kex": false,
-            "other_key_cert": false,
-            "mlkem1024": true,
-            "mlkem1024_group": "MLKEM1024",
-            "cert": {
-              "subject": "www.gmail.com",
-              "issuer": "WE2",
-              "not_before": "2026-11-03T08:29:03Z",
-              "not_after": "2027-01-26T08:29:02Z",
-              "days_remaining": 54,
-              "covers_apex": false,
-              "covers_www": true,
-              "wildcard": false,
-              "key": "ECDSA P-256",
-              "fingerprint_sha256": "aed6caf40dc597342c0a1ff20f388832cb639d26f7139ba3c008d19257ee665d"
-            },
-            "chain_length": 3,
-            "chain_id": "353998026cabcc94"
-          },
-          "quic": {
-            "supported": false,
-            "handshake_ms": 32,
-            "reason": "transport_error",
-            "error": "NO_ERROR (remote): 218:Reject connection"
-          },
-          "http_versions": {
-            "http1_1": true,
-            "http2": true,
-            "http3": false,
-            "h3_advertised": false
-          }
-        },
         {
           "ip": "2607:f8b0:4023:1419::12",
           "80": "open",
@@ -721,62 +666,7 @@
           },
           "quic": {
             "supported": false,
-            "handshake_ms": 43,
-            "reason": "transport_error",
-            "error": "NO_ERROR (remote): 218:Reject connection"
-          },
-          "http_versions": {
-            "http1_1": true,
-            "http2": true,
-            "http3": false,
-            "h3_advertised": false
-          }
-        },
-        {
-          "ip": "2607:f8b0:4023:1419::11",
-          "80": "open",
-          "443": "open",
-          "http": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe"
-          },
-          "https": {
-            "status": 301,
-            "location": "https://mail.google.com/mail/u/0/",
-            "server": "sffe",
-            "alt_svc": "clear"
-          },
-          "tls": {
-            "chain": "valid",
-            "chain_problems": [],
-            "version": "TLS 1.3",
-            "cipher": "TLS_AES_128_GCM_SHA256",
-            "tls10": true,
-            "tls11": true,
-            "key_exchange": "X25519MLKEM768",
-            "static_rsa_kex": false,
-            "other_key_cert": false,
-            "mlkem1024": true,
-            "mlkem1024_group": "MLKEM1024",
-            "cert": {
-              "subject": "www.gmail.com",
-              "issuer": "WE2",
-              "not_before": "2026-11-03T08:29:03Z",
-              "not_after": "2027-01-26T08:29:02Z",
-              "days_remaining": 54,
-              "covers_apex": false,
-              "covers_www": true,
-              "wildcard": false,
-              "key": "ECDSA P-256",
-              "fingerprint_sha256": "aed6caf40dc597342c0a1ff20f388832cb639d26f7139ba3c008d19257ee665d"
-            },
-            "chain_length": 3,
-            "chain_id": "353998026cabcc94"
-          },
-          "quic": {
-            "supported": false,
-            "handshake_ms": 43,
+            "handshake_ms": 31,
             "reason": "transport_error",
             "error": "NO_ERROR (remote): 218:Reject connection"
           },
@@ -831,7 +721,117 @@
           },
           "quic": {
             "supported": false,
-            "handshake_ms": 42,
+            "handshake_ms": 30,
+            "reason": "transport_error",
+            "error": "NO_ERROR (remote): 218:Reject connection"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": false,
+            "h3_advertised": false
+          }
+        },
+        {
+          "ip": "2607:f8b0:4023:1419::53",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe",
+            "alt_svc": "clear"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": true,
+            "mlkem1024_group": "MLKEM1024",
+            "cert": {
+              "subject": "www.gmail.com",
+              "issuer": "WE2",
+              "not_before": "2026-11-03T08:29:03Z",
+              "not_after": "2027-01-26T08:29:02Z",
+              "days_remaining": 54,
+              "covers_apex": false,
+              "covers_www": true,
+              "wildcard": false,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "aed6caf40dc597342c0a1ff20f388832cb639d26f7139ba3c008d19257ee665d"
+            },
+            "chain_length": 3,
+            "chain_id": "353998026cabcc94"
+          },
+          "quic": {
+            "supported": false,
+            "handshake_ms": 28,
+            "reason": "transport_error",
+            "error": "NO_ERROR (remote): 218:Reject connection"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": false,
+            "h3_advertised": false
+          }
+        },
+        {
+          "ip": "2607:f8b0:4023:1419::11",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://mail.google.com/mail/u/0/",
+            "server": "sffe",
+            "alt_svc": "clear"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": true,
+            "mlkem1024_group": "MLKEM1024",
+            "cert": {
+              "subject": "www.gmail.com",
+              "issuer": "WE2",
+              "not_before": "2026-11-03T08:29:03Z",
+              "not_after": "2027-01-26T08:29:02Z",
+              "days_remaining": 54,
+              "covers_apex": false,
+              "covers_www": true,
+              "wildcard": false,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "aed6caf40dc597342c0a1ff20f388832cb639d26f7139ba3c008d19257ee665d"
+            },
+            "chain_length": 3,
+            "chain_id": "353998026cabcc94"
+          },
+          "quic": {
+            "supported": false,
+            "handshake_ms": 40,
             "reason": "transport_error",
             "error": "NO_ERROR (remote): 218:Reject connection"
           },
@@ -946,15 +946,6 @@
         "problems": []
       },
       {
-        "host": "gmail-smtp-in.l.google.com.",
-        "preference": 5,
-        "addresses": 2,
-        "cname": false,
-        "ip_literal": false,
-        "unresolved": false,
-        "problems": []
-      },
-      {
         "host": "alt3.gmail-smtp-in.l.google.com.",
         "preference": 30,
         "addresses": 2,
@@ -964,8 +955,8 @@
         "problems": []
       },
       {
-        "host": "alt1.gmail-smtp-in.l.google.com.",
-        "preference": 10,
+        "host": "alt2.gmail-smtp-in.l.google.com.",
+        "preference": 20,
         "addresses": 2,
         "cname": false,
         "ip_literal": false,
@@ -973,8 +964,17 @@
         "problems": []
       },
       {
-        "host": "alt2.gmail-smtp-in.l.google.com.",
-        "preference": 20,
+        "host": "gmail-smtp-in.l.google.com.",
+        "preference": 5,
+        "addresses": 2,
+        "cname": false,
+        "ip_literal": false,
+        "unresolved": false,
+        "problems": []
+      },
+      {
+        "host": "alt1.gmail-smtp-in.l.google.com.",
+        "preference": 10,
         "addresses": 2,
         "cname": false,
         "ip_literal": false,
@@ -1116,12 +1116,12 @@
     "hosts": {
       "apex": {
         "published": [
-          "0 issue \"pki.goog\"",
-          "0 issue \"digicert.com\""
+          "0 issue \"digicert.com\"",
+          "0 issue \"pki.goog\""
         ],
         "effective": [
-          "0 issue \"pki.goog\"",
-          "0 issue \"digicert.com\""
+          "0 issue \"digicert.com\"",
+          "0 issue \"pki.goog\""
         ],
         "issuer": "Google Trust Services",
         "permitted": true
@@ -1129,8 +1129,8 @@
       "www": {
         "published": [],
         "effective": [
-          "0 issue \"pki.goog\"",
-          "0 issue \"digicert.com\""
+          "0 issue \"digicert.com\"",
+          "0 issue \"pki.goog\""
         ],
         "issuer": "Google Trust Services",
         "permitted": true
@@ -1145,10 +1145,10 @@
   },
   "wildcard": {
     "status": "absent",
-    "determined_by": "the random name tbzzyplpgmwq is denied",
+    "determined_by": "the random name fvjrmbutqkfg is denied",
     "probes": [
       {
-        "label": "tbzzyplpgmwq",
+        "label": "fvjrmbutqkfg",
         "status": "denied",
         "addresses": []
       }
@@ -1299,5 +1299,5 @@
     }
   ],
   "ok": true,
-  "elapsed_ms": 778
+  "elapsed_ms": 658
 }

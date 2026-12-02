@@ -118,6 +118,12 @@ func probeVariants(ctx context.Context, d dialer, ip netip.Addr, host string, re
 	if isTrue(res.OtherKeyCert) {
 		res.otherChain = other.chain
 		res.OtherKeyCertFingerprint = fingerprint(other.chain[0])
+		// The second chain is verified as served: no intermediate is
+		// fetched for it, and a failure leaves its path null rather than
+		// raising a finding about a certificate most clients never see.
+		if path, err := verifyChain(other.chain[0], other.chain[1:], host); err == nil {
+			res.otherVerified = path
+		}
 	}
 }
 

@@ -96,8 +96,11 @@ type TLSResult struct {
 	chain      []*x509.Certificate
 	verified   []*x509.Certificate // the path the verifier built, leaf to anchor; nil when none verified
 	otherChain []*x509.Certificate // what the other-key handshake was served
-	pkixValid  bool
-	noALPN     bool // the handshake ended in alert 120: no HTTP/1.1 over TLS
+	// otherVerified is the path from the other-key leaf to a trust anchor,
+	// built from what the server sent alone; nil when that does not verify.
+	otherVerified []*x509.Certificate
+	pkixValid     bool
+	noALPN        bool // the handshake ended in alert 120: no HTTP/1.1 over TLS
 }
 
 // tlsConfig is the client configuration for a probe: SNI set, verification
