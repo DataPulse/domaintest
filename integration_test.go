@@ -517,3 +517,67 @@ func TestIntegration_OSUReview(t *testing.T) {
 		check(t, "www "+a.IP+" h3 advertised", isTrue(v.H3Advertised), true)
 	}
 }
+
+// The crypto probes against hosts that are what they say: badssl's
+// static-RSA and ECDSA-only hosts, and a CDN that serves both key types,
+// a hybrid key exchange and a signed zone.
+func TestIntegration_Crypto(t *testing.T) {
+	firstTLS := func(t *testing.T, host string) (*Report, *TLSResult) {
+		t.Helper()
+		rep := run(context.Background(), integrationConfig(t, host), execRunner{}, &netDialer{})
+		for _, a := range rep.Web.Apex.addrs() {
+			if a.TLS != nil && a.TLS.Chain != ChainHandshakeFailed {
+				return rep, a.TLS
+			}
+		}
+		t.Skipf("%s did not complete a handshake on 443 (throttling): %+v", host, rep.Web)
+		return nil, nil
+	}
+	// static-rsa.badssl.com speaks only RSA key exchange, so the main
+	// handshake, which does not offer it, is refused: the address reads
+	// as a failed handshake that accepts static RSA.
+	t.Run("static-rsa.badssl.com", func(t *testing.T) {
+		rep := run(context.Background(), integrationConfig(t, "static-rsa.badssl.com"), execRunner{}, &netDialer{})
+		addrs := withTLS(rep.Web.Apex.addrs())
+		if len(addrs) == 0 || addrs[0].TLS.StaticRSAKex == nil {
+			t.Skipf("badssl.com did not answer the static RSA handshake (throttling): %+v", rep.Web)
+		}
+		res := addrs[0].TLS
+		check(t, "static RSA accepted", res.StaticRSAKex, boolPtr(true))
+		check(t, "reported as info", contains(reportCodes(rep), "info:tls_static_rsa_kex"), true)
+		check(t, "in the inventory", rep.Crypto.Web.StaticRSAKex, boolPtr(true))
+		if res.Chain == ChainHandshakeFailed {
+			check(t, "the failed main handshake is still an error", contains(reportCodes(rep), "fail:cert_handshake_failed"), true)
+		}
+	})
+	t.Run("ecc256.badssl.com", func(t *testing.T) {
+		rep, res := firstTLS(t, "ecc256.badssl.com")
+		check(t, "leaf", res.Cert.Key, "ECDSA P-256")
+		check(t, "leaf key in the inventory", contains(rep.Crypto.Web.LeafKeys, "ECDSA P-256"), true)
+		check(t, "signature recorded", rep.Certificates[res.Cert.Fingerprint].Signature, "ECDSA-SHA384")
+		if res.StaticRSAKex != nil {
+			check(t, "an ECDSA key cannot do RSA key exchange", res.StaticRSAKex, boolPtr(false))
+		}
+	})
+	t.Run("cloudflare.com", func(t *testing.T) {
+		rep, res := firstTLS(t, "cloudflare.com")
+		check(t, "hybrid key exchange", isPQGroup(res.KeyExchange), true)
+		check(t, "inventory agrees", rep.Crypto.Web.PQKeyExchange, boolPtr(true))
+		if res.OtherKeyCert != nil {
+			check(t, "second certificate", res.OtherKeyCert, boolPtr(true))
+			other := rep.Certificates[res.OtherKeyCertFingerprint]
+			check(t, "of the other key type", strings.HasPrefix(other.Key, "RSA ") != strings.HasPrefix(res.Cert.Key, "RSA "), true)
+		}
+		path := rep.Chains[res.ChainID].Verified
+		check(t, "verified path ends at an anchor", len(path) >= 2 && rep.Certificates[path[len(path)-1]].SelfSigned, true)
+		zones := rep.DNSSEC.Zones
+		check(t, "chain of trust to the root", len(zones) >= 3 && zones[0].Zone == "cloudflare.com" && zones[len(zones)-1].Zone == ".", true)
+		check(t, "chain complete", rep.Crypto.DNSSEC.Complete, true)
+		for _, a := range rep.Web.Apex.addrs() {
+			if a.QUIC != nil && a.QUIC.Supported {
+				check(t, "quic group reported", a.QUIC.KeyExchange != "", true)
+				check(t, "quic leaf reported", a.QUIC.CertKey != "" && len(a.QUIC.CertFingerprint) == 64, true)
+			}
+		}
+	})
+}

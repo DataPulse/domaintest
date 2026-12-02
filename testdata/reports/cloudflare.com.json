@@ -1,0 +1,1405 @@
+{
+  "version": "9930cb7730bc5cd21f136cf2700d164401fffa18-dirty",
+  "timestamp": "2026-12-02T19:55:44Z",
+  "domain": "cloudflare.com",
+  "resolver": "system",
+  "families": [
+    "ipv4",
+    "ipv6"
+  ],
+  "timeout_sec": 3,
+  "tcp_timeout_sec": 2,
+  "dns_concurrency": 16,
+  "quic_timeout_sec": 2,
+  "max_time_sec": 18,
+  "redirect_log": false,
+  "dns": {
+    "apex": {
+      "A": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "104.16.132.229",
+          "104.16.133.229"
+        ]
+      },
+      "AAAA": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "2606:4700::6810:84e5",
+          "2606:4700::6810:85e5"
+        ]
+      },
+      "MX": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "10 mxa.global.inbound.cf-emailsecurity.net.",
+          "10 mxb.global.inbound.cf-emailsecurity.net.",
+          "5 mxa-canary.global.inbound.cf-emailsecurity.net.",
+          "5 mxb-canary.global.inbound.cf-emailsecurity.net."
+        ]
+      },
+      "NS": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "ns6.cloudflare.com.",
+          "ns7.cloudflare.com.",
+          "ns3.cloudflare.com.",
+          "ns4.cloudflare.com.",
+          "ns5.cloudflare.com."
+        ]
+      },
+      "TXT": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "logmein-verification-code=b3433c86-3823-4808-8a7e-58042469f654",
+          "miro-verification=bdd7dfa0a49adfb43ad6ddfaf797633246c07356",
+          "onetrust-domain-verification=bd5cd08a1e9644799fdb98ed7d60c9cb",
+          "openai-domain-verification=dv-qAbYqZniLThUNHJ5aD8Gsl6Y",
+          "status-page-domain-verification=r14frwljwbxs",
+          "stripe-verification=5096d01ff2cf194285dd51cae18f24fa9c26dc928cebac3636d462b4c6925623",
+          "stripe-verification=bf1a94e6b16ace2502a4a7fff574a25c8a45291054960c883c59be39d1788db9",
+          "uber-domain-verification=58086039-150a-42a4-a4be-b4032921aa0f",
+          "v=spf1 ip4:199.15.212.0/22 ip4:173.245.48.0/20 include:_spf.google.com include:spf1.mcsv.net include:spf.mandrillapp.com include:mail.zendesk.com include:stspg-customer.com include:_spf.salesforce.com -all",
+          "DirectFedAuthUrl=https://cloudflare-security.cloudflareaccess.com/cdn-cgi/access/sso/saml/dba6756ad312fc13c45f705cf7f5e87f4d658be016c41f950329aa4085b3abc1",
+          "DirectFedAuthUrl=https://cloudflare-security.cloudflareaccess.com/cdn-cgi/access/sso/saml/ebec933773c69c93420d13e6776adb8c4a190f6281f9d132bcebd7dcb0967bdd",
+          "MS=ms70274184",
+          "ZOOM_verify_7LFBvOO9SIigypFG2xRlMA",
+          "_neqmkgaq1lq9it5s8qmetrhbnu121wb",
+          "_saml-domain-challenge.2dc00405-79cd-457b-b288-a119c6f0c7b7.71996d53-d178-4ba9-bef4-7f7e46edab74.cloudflare.com=1c8736fd-84b2-4197-985f-3fb2852f2457",
+          "_wkjc0fot0d7qrvrdt78bxkj2e2o67d2",
+          "apple-domain-verification=DNnWJoArJobFJKhJ",
+          "asv=894f6d1f9f83bcf44e4b1bc40bc1c4aa",
+          "atlassian-domain-verification=WxxKyN9aLnjEsoOjUYI6T0bb5vcqmKzaIkC9Rx2QkNb751G3LL/cus8/ZDOgh8xB",
+          "canva-site-verification=oOyaVnHC-OiFoR1BPvetNA",
+          "cisco-ci-domain-verification=27e926884619804ef987ae4aa1c4168f6b152ada84f4c8bfc74eb2bd2912ad72",
+          "creatopy-domain-verification=97d2ca50-9b6f-4a21-9bdb-fbb630e4cec7",
+          "databank-domain-verification-hkehd2=fzgu4kmbZwMoW99zENgO4u8NL",
+          "docker-verification=c578e21c-34fb-4474-9b90-d55ee4cba10c",
+          "drift-domain-verification=f037808a26ae8b25bc13b1f1f2b4c3e0f78c03e67f24cefdd4ec520efa8e719f",
+          "facebook-domain-verification=h9mm6zopj6p2po54woa16m5bskm6oo",
+          "google-site-verification=C7thfNeXVahkVhniiqTI1iSVnElKR_kBBtnEHkeGDlo",
+          "google-site-verification=ZdlQZLBBAPkxeFTCM1rpiB_ibtGff_JF5KllNKwDR9I",
+          "jamf-site-verification=c-eUvHBbhgFxMulFSY-QJQ",
+          "liveramp-site-verification=EhH1MqgwbndTWl1AN64hOTKz7hc1s80yUpchLbgpfY0"
+        ]
+      }
+    },
+    "www": {
+      "A": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "104.16.124.96",
+          "104.16.123.96"
+        ]
+      },
+      "AAAA": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "2606:4700::6810:7b60",
+          "2606:4700::6810:7c60"
+        ]
+      }
+    },
+    "resolver_reachable": {
+      "ipv4": "yes",
+      "ipv6": "skipped: resolver has no ipv6 address"
+    },
+    "resolver_validates": true
+  },
+  "dnssec": {
+    "state": "secure",
+    "ds": true,
+    "dnskey": true,
+    "zones": [
+      {
+        "zone": "cloudflare.com",
+        "dnskey": [
+          {
+            "key_tag": 2371,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 13
+          },
+          {
+            "key_tag": 34505,
+            "flags": 256,
+            "role": "zsk",
+            "algorithm": 13
+          }
+        ],
+        "ds": [
+          {
+            "key_tag": 2371,
+            "algorithm": 13,
+            "digest_type": 2
+          }
+        ]
+      },
+      {
+        "zone": "com",
+        "dnskey": [
+          {
+            "key_tag": 19718,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 13
+          },
+          {
+            "key_tag": 65344,
+            "flags": 256,
+            "role": "zsk",
+            "algorithm": 13
+          }
+        ],
+        "ds": [
+          {
+            "key_tag": 19718,
+            "algorithm": 13,
+            "digest_type": 2
+          }
+        ]
+      },
+      {
+        "zone": ".",
+        "dnskey": [
+          {
+            "key_tag": 8763,
+            "flags": 256,
+            "role": "zsk",
+            "algorithm": 8,
+            "bits": 2048
+          },
+          {
+            "key_tag": 20326,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 8,
+            "bits": 2048
+          },
+          {
+            "key_tag": 38696,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 8,
+            "bits": 2048
+          }
+        ],
+        "ds": []
+      }
+    ]
+  },
+  "delegation": {
+    "status": "match",
+    "parent_ns": [
+      "ns3.cloudflare.com.",
+      "ns4.cloudflare.com.",
+      "ns5.cloudflare.com.",
+      "ns6.cloudflare.com.",
+      "ns7.cloudflare.com."
+    ],
+    "parent_server": "d.gtld-servers.net",
+    "child_ns": [
+      "ns3.cloudflare.com.",
+      "ns4.cloudflare.com.",
+      "ns5.cloudflare.com.",
+      "ns6.cloudflare.com.",
+      "ns7.cloudflare.com."
+    ],
+    "child_server": "ns7.cloudflare.com"
+  },
+  "web": {
+    "apex": {
+      "ipv4": [
+        {
+          "ip": "104.16.132.229",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 15780000,
+              "include_subdomains": true,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": true,
+            "other_key_cert": true,
+            "other_key_cert_fingerprint": "a633f4938e4b7ce2c70214f60ecd7c5570c1681efe1b9673846eb9275e645081",
+            "mlkem1024": false,
+            "cert": {
+              "subject": "cloudflare.com",
+              "issuer": "WE1",
+              "not_before": "2026-11-03T22:47:56Z",
+              "not_after": "2027-02-01T23:47:08Z",
+              "days_remaining": 61,
+              "covers_apex": true,
+              "covers_www": false,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
+            },
+            "chain_length": 3,
+            "chain_id": "a8b7516e0d33b1e0"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "104.16.132.229:443",
+            "handshake_ms": 29,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        },
+        {
+          "ip": "104.16.133.229",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 15780000,
+              "include_subdomains": true,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": true,
+            "other_key_cert": true,
+            "other_key_cert_fingerprint": "a633f4938e4b7ce2c70214f60ecd7c5570c1681efe1b9673846eb9275e645081",
+            "mlkem1024": false,
+            "cert": {
+              "subject": "cloudflare.com",
+              "issuer": "WE1",
+              "not_before": "2026-11-03T22:47:56Z",
+              "not_after": "2027-02-01T23:47:08Z",
+              "days_remaining": 61,
+              "covers_apex": true,
+              "covers_www": false,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
+            },
+            "chain_length": 3,
+            "chain_id": "a8b7516e0d33b1e0"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "104.16.133.229:443",
+            "handshake_ms": 28,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        }
+      ],
+      "ipv6": [
+        {
+          "ip": "2606:4700::6810:84e5",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 15780000,
+              "include_subdomains": true,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": true,
+            "other_key_cert": true,
+            "other_key_cert_fingerprint": "a633f4938e4b7ce2c70214f60ecd7c5570c1681efe1b9673846eb9275e645081",
+            "mlkem1024": false,
+            "cert": {
+              "subject": "cloudflare.com",
+              "issuer": "WE1",
+              "not_before": "2026-11-03T22:47:56Z",
+              "not_after": "2027-02-01T23:47:08Z",
+              "days_remaining": 61,
+              "covers_apex": true,
+              "covers_www": false,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
+            },
+            "chain_length": 3,
+            "chain_id": "a8b7516e0d33b1e0"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700::6810:84e5]:443",
+            "handshake_ms": 36,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        },
+        {
+          "ip": "2606:4700::6810:85e5",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 15780000,
+              "include_subdomains": true,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": true,
+            "other_key_cert": true,
+            "other_key_cert_fingerprint": "a633f4938e4b7ce2c70214f60ecd7c5570c1681efe1b9673846eb9275e645081",
+            "mlkem1024": false,
+            "cert": {
+              "subject": "cloudflare.com",
+              "issuer": "WE1",
+              "not_before": "2026-11-03T22:47:56Z",
+              "not_after": "2027-02-01T23:47:08Z",
+              "days_remaining": 61,
+              "covers_apex": true,
+              "covers_www": false,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
+            },
+            "chain_length": 3,
+            "chain_id": "a8b7516e0d33b1e0"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700::6810:85e5]:443",
+            "handshake_ms": 30,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        }
+      ],
+      "cert_consistent": true
+    },
+    "www": {
+      "ipv4": [
+        {
+          "ip": "104.16.124.96",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 200,
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 31536000,
+              "include_subdomains": true,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": false,
+            "tls11": false,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": true,
+            "other_key_cert": true,
+            "other_key_cert_fingerprint": "e46aa0248f273678dd92dd62ac681cc856af5c93cd42cb224ed350a195242c02",
+            "mlkem1024": false,
+            "cert": {
+              "subject": "www.cloudflare.com",
+              "issuer": "WE1",
+              "not_before": "2026-11-16T17:06:07Z",
+              "not_after": "2027-02-14T18:06:04Z",
+              "days_remaining": 73,
+              "covers_apex": false,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+            },
+            "chain_length": 3,
+            "chain_id": "4869985754f222eb"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "104.16.124.96:443",
+            "handshake_ms": 24,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        },
+        {
+          "ip": "104.16.123.96",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 200,
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 31536000,
+              "include_subdomains": true,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": false,
+            "tls11": false,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": true,
+            "other_key_cert": true,
+            "other_key_cert_fingerprint": "e46aa0248f273678dd92dd62ac681cc856af5c93cd42cb224ed350a195242c02",
+            "mlkem1024": false,
+            "cert": {
+              "subject": "www.cloudflare.com",
+              "issuer": "WE1",
+              "not_before": "2026-11-16T17:06:07Z",
+              "not_after": "2027-02-14T18:06:04Z",
+              "days_remaining": 73,
+              "covers_apex": false,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+            },
+            "chain_length": 3,
+            "chain_id": "4869985754f222eb"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "104.16.123.96:443",
+            "handshake_ms": 20,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        }
+      ],
+      "ipv6": [
+        {
+          "ip": "2606:4700::6810:7b60",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 200,
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 31536000,
+              "include_subdomains": true,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": false,
+            "tls11": false,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": true,
+            "other_key_cert": true,
+            "other_key_cert_fingerprint": "e46aa0248f273678dd92dd62ac681cc856af5c93cd42cb224ed350a195242c02",
+            "mlkem1024": false,
+            "cert": {
+              "subject": "www.cloudflare.com",
+              "issuer": "WE1",
+              "not_before": "2026-11-16T17:06:07Z",
+              "not_after": "2027-02-14T18:06:04Z",
+              "days_remaining": 73,
+              "covers_apex": false,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+            },
+            "chain_length": 3,
+            "chain_id": "4869985754f222eb"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700::6810:7b60]:443",
+            "handshake_ms": 26,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        },
+        {
+          "ip": "2606:4700::6810:7c60",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.cloudflare.com/",
+            "server": "cloudflare",
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 200,
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 31536000,
+              "include_subdomains": true,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": false,
+            "tls11": false,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": true,
+            "other_key_cert": true,
+            "other_key_cert_fingerprint": "e46aa0248f273678dd92dd62ac681cc856af5c93cd42cb224ed350a195242c02",
+            "mlkem1024": false,
+            "cert": {
+              "subject": "www.cloudflare.com",
+              "issuer": "WE1",
+              "not_before": "2026-11-16T17:06:07Z",
+              "not_after": "2027-02-14T18:06:04Z",
+              "days_remaining": 73,
+              "covers_apex": false,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+            },
+            "chain_length": 3,
+            "chain_id": "4869985754f222eb"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700::6810:7c60]:443",
+            "handshake_ms": 27,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        }
+      ],
+      "cert_consistent": true
+    }
+  },
+  "certificates": {
+    "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96": {
+      "cn": "WE1",
+      "key": "ECDSA P-256",
+      "signature": "ECDSA-SHA384",
+      "ca": true,
+      "sans": []
+    },
+    "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c": {
+      "cn": "www.cloudflare.com",
+      "key": "ECDSA P-256",
+      "signature": "ECDSA-SHA256",
+      "sans": [
+        "www.cloudflare.com",
+        "beta.www.cloudflare.com",
+        "*.beta.www.cloudflare.com"
+      ]
+    },
+    "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d": {
+      "cn": "GTS Root R4",
+      "key": "ECDSA P-384",
+      "signature": "ECDSA-SHA384",
+      "ca": true,
+      "self_signed": true,
+      "sans": []
+    },
+    "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5": {
+      "cn": "GTS Root R1",
+      "key": "RSA 4096",
+      "signature": "SHA256-RSA",
+      "ca": true,
+      "sans": []
+    },
+    "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7": {
+      "cn": "GTS Root R4",
+      "key": "ECDSA P-384",
+      "signature": "SHA256-RSA",
+      "ca": true,
+      "sans": []
+    },
+    "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9": {
+      "cn": "cloudflare.com",
+      "key": "ECDSA P-256",
+      "signature": "ECDSA-SHA256",
+      "sans": [
+        "cloudflare.com",
+        "ns.cloudflare.com",
+        "*.ns.cloudflare.com",
+        "*.secondary.cloudflare.com",
+        "secondary.cloudflare.com"
+      ]
+    },
+    "a633f4938e4b7ce2c70214f60ecd7c5570c1681efe1b9673846eb9275e645081": {
+      "cn": "cloudflare.com",
+      "key": "RSA 2048",
+      "signature": "SHA256-RSA",
+      "sans": [
+        "cloudflare.com",
+        "ns.cloudflare.com",
+        "*.ns.cloudflare.com",
+        "*.secondary.cloudflare.com",
+        "secondary.cloudflare.com"
+      ]
+    },
+    "b10b6f00e609509e8700f6d34687a2bfce38ea05a8fdf1cdc40c3a2a0d0d0e45": {
+      "cn": "WR1",
+      "key": "RSA 2048",
+      "signature": "SHA256-RSA",
+      "ca": true,
+      "sans": []
+    },
+    "e46aa0248f273678dd92dd62ac681cc856af5c93cd42cb224ed350a195242c02": {
+      "cn": "www.cloudflare.com",
+      "key": "RSA 2048",
+      "signature": "SHA256-RSA",
+      "sans": [
+        "www.cloudflare.com",
+        "beta.www.cloudflare.com",
+        "*.beta.www.cloudflare.com"
+      ]
+    }
+  },
+  "chains": {
+    "4869985754f222eb": {
+      "served": [
+        "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c",
+        "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+      ],
+      "verified": [
+        "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c",
+        "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d"
+      ]
+    },
+    "5fecc99e9c5eeea7": {
+      "served": [
+        "e46aa0248f273678dd92dd62ac681cc856af5c93cd42cb224ed350a195242c02",
+        "b10b6f00e609509e8700f6d34687a2bfce38ea05a8fdf1cdc40c3a2a0d0d0e45",
+        "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5"
+      ],
+      "verified": null
+    },
+    "6ba6403ef95687ed": {
+      "served": [
+        "a633f4938e4b7ce2c70214f60ecd7c5570c1681efe1b9673846eb9275e645081",
+        "b10b6f00e609509e8700f6d34687a2bfce38ea05a8fdf1cdc40c3a2a0d0d0e45",
+        "3ee0278df71fa3c125c4cd487f01d774694e6fc57e0cd94c24efd769133918e5"
+      ],
+      "verified": null
+    },
+    "a8b7516e0d33b1e0": {
+      "served": [
+        "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9",
+        "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+      ],
+      "verified": [
+        "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9",
+        "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d"
+      ]
+    }
+  },
+  "mail": {
+    "dmarc": {
+      "present": true,
+      "unresolved": false,
+      "policy": "reject",
+      "subdomain_policy": "reject",
+      "pct": 100,
+      "rua": true,
+      "records": 1,
+      "problems": []
+    },
+    "spf": {
+      "records": 1,
+      "lookups": 7,
+      "void_lookups": 0,
+      "txt_answer_octets": 2595,
+      "all": "-all",
+      "includes": [
+        "_spf.google.com",
+        "spf1.mcsv.net",
+        "spf.mandrillapp.com",
+        "mail.zendesk.com",
+        "stspg-customer.com",
+        "_spf.salesforce.com"
+      ],
+      "problems": [
+        "apex TXT answer is 2595 octets, over the 512-octet UDP limit (RFC 7208 §3.4): resolvers without EDNS get a truncated reply and must retry over TCP; it also exceeds the 1232-octet EDNS buffer resolvers commonly use, so nearly every lookup needs TCP",
+        "include:stspg-customer.com TXT answer is 617 octets, over the 512-octet UDP limit (RFC 7208 §3.4)"
+      ]
+    },
+    "mx": [
+      {
+        "host": "mxa.global.inbound.cf-emailsecurity.net.",
+        "preference": 10,
+        "addresses": 1,
+        "cname": false,
+        "ip_literal": false,
+        "unresolved": false,
+        "problems": []
+      },
+      {
+        "host": "mxb.global.inbound.cf-emailsecurity.net.",
+        "preference": 10,
+        "addresses": 1,
+        "cname": false,
+        "ip_literal": false,
+        "unresolved": false,
+        "problems": []
+      },
+      {
+        "host": "mxa-canary.global.inbound.cf-emailsecurity.net.",
+        "preference": 5,
+        "addresses": 1,
+        "cname": false,
+        "ip_literal": false,
+        "unresolved": false,
+        "problems": []
+      },
+      {
+        "host": "mxb-canary.global.inbound.cf-emailsecurity.net.",
+        "preference": 5,
+        "addresses": 1,
+        "cname": false,
+        "ip_literal": false,
+        "unresolved": false,
+        "problems": []
+      }
+    ],
+    "dkim": {
+      "wildcard": false,
+      "selectors_probed": [
+        "google",
+        "selector1",
+        "selector2",
+        "default",
+        "k1",
+        "s1",
+        "mail",
+        "dkim"
+      ],
+      "selectors_found": [
+        "k1",
+        "s1"
+      ],
+      "revoked": [],
+      "keys": [
+        {
+          "selector": "k1",
+          "type": "rsa",
+          "bits": 1024
+        },
+        {
+          "selector": "s1",
+          "type": "rsa",
+          "bits": 2048
+        }
+      ],
+      "dangling": []
+    },
+    "mta_sts": {
+      "record": true,
+      "id": "1769609691387",
+      "mx": [],
+      "policy_ok": false,
+      "mx_covered": false,
+      "error": "policy fetch failed: mta-sts.cloudflare.com has no address"
+    },
+    "tls_rpt": true
+  },
+  "nameservers": {
+    "count": 5,
+    "servers": [
+      {
+        "name": "ns3.cloudflare.com.",
+        "ip": "162.159.0.33",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns3.cloudflare.com.",
+        "ip": "162.159.7.226",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns3.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:21",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns3.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:7e2",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns4.cloudflare.com.",
+        "ip": "162.159.1.33",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns4.cloudflare.com.",
+        "ip": "162.159.8.55",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns4.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:121",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns4.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:837",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns5.cloudflare.com.",
+        "ip": "162.159.2.9",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns5.cloudflare.com.",
+        "ip": "162.159.9.55",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns5.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:209",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns5.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:937",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns6.cloudflare.com.",
+        "ip": "162.159.3.11",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns6.cloudflare.com.",
+        "ip": "162.159.5.6",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns6.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:30b",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns6.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:506",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns7.cloudflare.com.",
+        "ip": "162.159.4.8",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns7.cloudflare.com.",
+        "ip": "162.159.6.6",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns7.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:408",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "ns7.cloudflare.com.",
+        "ip": "2400:cb00:2049:1::a29f:606",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421648715,
+        "tcp": true,
+        "edns": true
+      }
+    ],
+    "serials_consistent": true,
+    "ipv4_prefixes_24": 10,
+    "ipv6_prefixes_48": 1,
+    "glue": {
+      "required": [
+        "ns3.cloudflare.com.",
+        "ns4.cloudflare.com.",
+        "ns5.cloudflare.com.",
+        "ns6.cloudflare.com.",
+        "ns7.cloudflare.com."
+      ],
+      "missing": [],
+      "mismatch": []
+    },
+    "ns_domains": [
+      "cloudflare.com"
+    ],
+    "ns_cname": [],
+    "unresolvable": [],
+    "unresolved": []
+  },
+  "caa": {
+    "hosts": {
+      "apex": {
+        "published": [
+          "0 issue \"ssl.com\"",
+          "0 issuewild \"comodoca.com\"",
+          "0 issuewild \"digicert.com; cansignhttpexchanges=yes\"",
+          "0 issuewild \"letsencrypt.org\"",
+          "0 issuewild \"pki.goog; cansignhttpexchanges=yes\"",
+          "0 issuewild \"ssl.com\"",
+          "0 iodef \"mailto:tls-abuse@cloudflare.com\"",
+          "0 issue \"comodoca.com\"",
+          "0 issue \"digicert.com; cansignhttpexchanges=yes\"",
+          "0 issue \"letsencrypt.org\"",
+          "0 issue \"pki.goog; cansignhttpexchanges=yes\""
+        ],
+        "effective": [
+          "0 issue \"ssl.com\"",
+          "0 issuewild \"comodoca.com\"",
+          "0 issuewild \"digicert.com; cansignhttpexchanges=yes\"",
+          "0 issuewild \"letsencrypt.org\"",
+          "0 issuewild \"pki.goog; cansignhttpexchanges=yes\"",
+          "0 issuewild \"ssl.com\"",
+          "0 iodef \"mailto:tls-abuse@cloudflare.com\"",
+          "0 issue \"comodoca.com\"",
+          "0 issue \"digicert.com; cansignhttpexchanges=yes\"",
+          "0 issue \"letsencrypt.org\"",
+          "0 issue \"pki.goog; cansignhttpexchanges=yes\""
+        ],
+        "issuer": "Google Trust Services",
+        "permitted": true
+      },
+      "www": {
+        "published": [],
+        "effective": [
+          "0 issue \"ssl.com\"",
+          "0 issuewild \"comodoca.com\"",
+          "0 issuewild \"digicert.com; cansignhttpexchanges=yes\"",
+          "0 issuewild \"letsencrypt.org\"",
+          "0 issuewild \"pki.goog; cansignhttpexchanges=yes\"",
+          "0 issuewild \"ssl.com\"",
+          "0 iodef \"mailto:tls-abuse@cloudflare.com\"",
+          "0 issue \"comodoca.com\"",
+          "0 issue \"digicert.com; cansignhttpexchanges=yes\"",
+          "0 issue \"letsencrypt.org\"",
+          "0 issue \"pki.goog; cansignhttpexchanges=yes\""
+        ],
+        "issuer": "Google Trust Services",
+        "permitted": true
+      }
+    }
+  },
+  "tlsa": {
+    "apex": [],
+    "www": [],
+    "signed": true,
+    "result": "none"
+  },
+  "wildcard": {
+    "status": "absent",
+    "determined_by": "the random name grhstcntsyui is denied",
+    "probes": [
+      {
+        "label": "grhstcntsyui",
+        "status": "denied",
+        "addresses": []
+      }
+    ],
+    "addresses": [],
+    "consistent": null,
+    "www_via_wildcard": false
+  },
+  "rdap": {
+    "domain": "cloudflare.com",
+    "registered": true,
+    "registry": {
+      "url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+      "status": [
+        "client delete prohibited",
+        "client transfer prohibited",
+        "client update prohibited",
+        "server delete prohibited",
+        "server transfer prohibited",
+        "server update prohibited"
+      ]
+    },
+    "registrar": {
+      "name": "Cloudflare, Inc.",
+      "iana_id": "1910"
+    }
+  },
+  "crypto": {
+    "web": {
+      "tls_versions": [
+        "TLS 1.3"
+      ],
+      "ciphers": [
+        "TLS_AES_128_GCM_SHA256"
+      ],
+      "key_exchange": [
+        "X25519MLKEM768"
+      ],
+      "pq_key_exchange": true,
+      "mlkem1024": false,
+      "static_rsa_kex": true,
+      "leaf_keys": [
+        "ECDSA P-256",
+        "RSA 2048"
+      ],
+      "chain_keys": [
+        "ECDSA P-256",
+        "ECDSA P-384",
+        "RSA 2048",
+        "RSA 4096"
+      ],
+      "anchor_keys": [
+        "ECDSA P-384"
+      ],
+      "signatures": [
+        "ECDSA-SHA256",
+        "ECDSA-SHA384",
+        "SHA256-RSA"
+      ]
+    },
+    "quic": {
+      "key_exchange": [
+        "X25519MLKEM768"
+      ],
+      "pq_key_exchange": true,
+      "leaf_keys": [
+        "ECDSA P-256"
+      ]
+    },
+    "dnssec": {
+      "zone": [
+        "ECDSAP256SHA256"
+      ],
+      "ancestors": [
+        "ECDSAP256SHA256",
+        "RSASHA256 2048"
+      ],
+      "ds_digests": [
+        "SHA-256"
+      ],
+      "complete": true
+    },
+    "dkim": {
+      "keys": [
+        "rsa 1024",
+        "rsa 2048"
+      ]
+    }
+  },
+  "hsts_preload": "preloaded",
+  "hsts_preload_policy": "custom",
+  "hsts_preload_include_subdomains": true,
+  "errors": [],
+  "warnings": [
+    "MTA-STS: policy fetch failed: mta-sts.cloudflare.com has no address"
+  ],
+  "findings": [
+    {
+      "code": "tls_legacy_versions",
+      "severity": "info",
+      "host": "apex",
+      "message": "apex: TLS 1.0/1.1 still accepted on 4 of 4 addresses"
+    },
+    {
+      "code": "spf_txt_over_udp_limit",
+      "severity": "info",
+      "host": "",
+      "message": "SPF: apex TXT answer is 2595 octets, over the 512-octet UDP limit (RFC 7208 §3.4): resolvers without EDNS get a truncated reply and must retry over TCP; it also exceeds the 1232-octet EDNS buffer resolvers commonly use, so nearly every lookup needs TCP"
+    },
+    {
+      "code": "spf_include_txt_over_udp_limit",
+      "severity": "info",
+      "host": "",
+      "message": "SPF: include:stspg-customer.com TXT answer is 617 octets, over the 512-octet UDP limit (RFC 7208 §3.4)"
+    },
+    {
+      "code": "dkim_key_weak",
+      "severity": "info",
+      "host": "",
+      "message": "DKIM selector k1: RSA key of 1024 bits, under the 2048 RFC 8301 recommends"
+    },
+    {
+      "code": "mta_sts_failed",
+      "severity": "warn",
+      "host": "",
+      "message": "MTA-STS: policy fetch failed: mta-sts.cloudflare.com has no address"
+    },
+    {
+      "code": "ns_single_domain",
+      "severity": "info",
+      "host": "",
+      "message": "every nameserver is named under cloudflare.com"
+    },
+    {
+      "code": "ns_same_v6_48",
+      "severity": "info",
+      "host": "",
+      "message": "all IPv6 nameserver addresses share one /48"
+    },
+    {
+      "code": "tls_static_rsa_kex",
+      "severity": "info",
+      "host": "apex",
+      "message": "apex: RSA key exchange without forward secrecy is accepted on 4 of 4 addresses"
+    },
+    {
+      "code": "tls_static_rsa_kex",
+      "severity": "info",
+      "host": "www",
+      "message": "www: RSA key exchange without forward secrecy is accepted on 4 of 4 addresses"
+    }
+  ],
+  "ok": true,
+  "elapsed_ms": 1020
+}

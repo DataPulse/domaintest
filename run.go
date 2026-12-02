@@ -43,13 +43,12 @@ func newLookupCache(ctx context.Context, cfg config, r Runner) *lookupCache {
 // (nameserver names learned from the parent, for instance) still have a
 // budget instead of inheriting an expired deadline.
 func (c *lookupCache) get(name, qtype string) Lookup {
-	n, err := dnsName(name)
+	name, err := queryName(name)
 	if err != nil {
 		// A target the resolver handed us that is not a DNS name (rare, but
 		// an NS or MX record can carry anything) is a finding, not a query.
 		return Lookup{Name: name, Type: qtype, Status: StatusFailure, Error: "not a valid DNS name: " + err.Error()}
 	}
-	name = n.ASCII
 	key := name + "/" + qtype
 	c.mu.Lock()
 	l, ok := c.done[key]
@@ -66,11 +65,43 @@ func (c *lookupCache) get(name, qtype string) Lookup {
 	}
 	lctx, cancel := context.WithTimeout(base, c.cfg.timeout())
 	defer cancel()
-	l = dnsLookup(lctx, c.r, c.cfg.DogPath, c.cfg.Resolver.dogServer(), c.cfg.TimeoutSec, name, qtype)
+	l = dnsLookup(lctx, c.r, c.cfg.DogPath, c.server(name), c.cfg.TimeoutSec, name, qtype)
 	c.mu.Lock()
 	c.done[key] = l
 	c.mu.Unlock()
 	return l
+}
+
+// server names the resolver for one query. Left to find the system
+// resolver itself, dog applies resolv.conf's search list to a name without
+// an inner dot, a trailing dot notwithstanding: on a host searching
+// example.net, "org" is asked as org.example.net and "." as example.net.
+// Such a name is sent to the first resolv.conf nameserver by address
+// instead, which dog queries as given.
+func (c *lookupCache) server(name string) string {
+	server := c.cfg.Resolver.dogServer()
+	if server != "" || strings.Contains(strings.TrimSuffix(name, "."), ".") { // dpdomain: not normalisation — counts the dots dog's search rule counts
+		return server
+	}
+	for _, fam := range c.cfg.Families {
+		if addr, ok := resolvConfServer(resolvConfPath, fam); ok {
+			return addr
+		}
+	}
+	return server
+}
+
+// queryName is the form a name is looked up and cached under: its bare
+// a-label form, or "." for the root, which the normalizer has no form for.
+func queryName(name string) (string, error) {
+	if name == "." {
+		return name, nil
+	}
+	n, err := dnsName(name)
+	if err != nil {
+		return name, err
+	}
+	return n.ASCII, nil
 }
 
 // dnsResults collects every DNS lookup for one run.
@@ -164,6 +195,7 @@ func run(ctx context.Context, cfg config, r Runner, d dialer) *Report {
 			rep.HSTSPreload, rep.HSTSPreloadCoveredBy, rep.HSTSPreloadPolicy, rep.HSTSPreloadError = p.status, p.coveredBy, p.policy, p.problem
 			rep.HSTSPreloadIncludeSubdomains = p.includeSubdomains
 		},
+		func() { rep.DNSSEC.Zones = dnssecZones(rep.DNSSEC, cfg.Domain, dns.cache.get) },
 	)
 	rep.Wildcard = wildcardSection(dns, rep.Web)
 	rep.CAA, rep.TLSA = assessCertPolicies(dns, rep)
@@ -261,6 +293,8 @@ func auditFirst(ctx context.Context, cfg config, r Runner, dns dnsResults, rep *
 // the findings and stamps the elapsed time.
 func finishReport(ctx context.Context, rep *Report, start time.Time) *Report {
 	rep.DeadlineReached = errors.Is(ctx.Err(), context.DeadlineExceeded)
+	registerCertificates(rep)
+	rep.Crypto = buildCrypto(rep)
 	buildFindings(rep)
 	hoistCertNames(rep)
 	rep.ElapsedMs = time.Since(start).Milliseconds()
@@ -764,9 +798,9 @@ func probeWeb(ctx context.Context, cfg config, r Runner, d dialer, dns dnsResult
 }
 
 // maxAddressProbes is how many addresses are probed at once across both
-// names. One address holds up to four sockets (80, 443 and the two
-// legacy-TLS handshakes), so this bounds a run at about 64; real hosts
-// publish at most a dozen or so.
+// names. One address holds up to eight sockets (80, 443, HTTP/2 and the
+// five TLS variant handshakes), so this bounds a run at about 128; real
+// hosts publish at most a dozen or so.
 const maxAddressProbes = 16
 
 // maxQUICProbes is how many quicprobe processes run at once.

@@ -137,7 +137,8 @@ type addrProbe struct {
 
 // probeAddress connects to 80 and 443 for host at ip. On 80 it issues one
 // GET; on 443 it performs the TLS handshake and issues one HTTP/1.1 GET
-// over it, while fresh connections test TLS 1.0/1.1 acceptance and HTTP/2.
+// over it, while fresh connections test HTTP/2 and the TLS variants
+// (probeVariants).
 // Each stage is bounded by timeout.
 func probeAddress(ctx context.Context, d dialer, ip netip.Addr, host, apex, www string, timeout time.Duration) addrProbe {
 	p := addrProbe{IP: ip}
@@ -184,8 +185,13 @@ func probeHTTPSPort(ctx context.Context, d dialer, p *addrProbe, host, apex, www
 		},
 		func() {
 			if ok {
-				tlsRes.TLS10, tlsRes.TLS11 = probeOldVersions(ctx, d, p.IP, host, timeout)
+				probeVariants(ctx, d, p.IP, host, &tlsRes, timeout)
+				return
 			}
+			// A server that speaks only RSA key exchange refuses the main
+			// handshake, which does not offer it: the one question worth
+			// putting to a failed handshake.
+			tlsRes.StaticRSAKex = acceptsStaticRSA(ctx, d, p.IP, host, timeout)
 		},
 	)
 	p.TLS = &tlsRes

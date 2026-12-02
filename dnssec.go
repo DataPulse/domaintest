@@ -29,6 +29,9 @@ type DNSSECReport struct {
 	DNSKEY bool        `json:"dnskey"`
 	EDE    string      `json:"ede,omitempty"`
 	Detail string      `json:"detail,omitempty"`
+	// Zones is the chain of trust, from the name's own zone up to the
+	// root. Absent for a name nothing signs.
+	Zones []ZoneKeys `json:"zones,omitempty"`
 }
 
 // bogusProbe is the callback used when a lookup failed. It returns

@@ -69,14 +69,35 @@ type TLSResult struct {
 	// at that version: null when the question was never put (no
 	// connection, or no answer before the deadline), which is not a
 	// refusal.
-	TLS10       *bool     `json:"tls10"`
-	TLS11       *bool     `json:"tls11"`
-	Cert        *CertInfo `json:"cert,omitempty"`
-	ChainLength int       `json:"chain_length,omitempty"`
-	Error       string    `json:"error,omitempty"`
-	chain       []*x509.Certificate
-	pkixValid   bool
-	noALPN      bool // the handshake ended in alert 120: no HTTP/1.1 over TLS
+	TLS10 *bool `json:"tls10"`
+	TLS11 *bool `json:"tls11"`
+	// KeyExchange is the group the main handshake agreed on, by its IANA
+	// name (X25519MLKEM768, x25519, secp256r1). Absent when the handshake
+	// used no group (static RSA key exchange) or did not complete.
+	KeyExchange string `json:"key_exchange,omitempty"`
+	// StaticRSAKex, OtherKeyCert and MLKEM1024 each answer one question put
+	// on a connection of its own, and are null when it was never put, as
+	// for TLS10. StaticRSAKex: a handshake offering only RSA key exchange
+	// (no forward secrecy) completes. OtherKeyCert: a TLS 1.2 handshake
+	// restricted to the other certificate key type (ECDSA when the main
+	// leaf is RSA, RSA otherwise) completes with such a certificate.
+	// MLKEM1024: a TLS 1.3 handshake offering only ML-KEM-1024 groups
+	// completes; MLKEM1024Group names the group chosen.
+	StaticRSAKex            *bool     `json:"static_rsa_kex"`
+	OtherKeyCert            *bool     `json:"other_key_cert"`
+	OtherKeyCertFingerprint string    `json:"other_key_cert_fingerprint,omitempty"`
+	MLKEM1024               *bool     `json:"mlkem1024"`
+	MLKEM1024Group          string    `json:"mlkem1024_group,omitempty"`
+	Cert                    *CertInfo `json:"cert,omitempty"`
+	ChainLength             int       `json:"chain_length,omitempty"`
+	// ChainID keys Report.Chains: the certificates served, in order.
+	ChainID    string `json:"chain_id,omitempty"`
+	Error      string `json:"error,omitempty"`
+	chain      []*x509.Certificate
+	verified   []*x509.Certificate // the path the verifier built, leaf to anchor; nil when none verified
+	otherChain []*x509.Certificate // what the other-key handshake was served
+	pkixValid  bool
+	noALPN     bool // the handshake ended in alert 120: no HTTP/1.1 over TLS
 }
 
 // tlsConfig is the client configuration for a probe: SNI set, verification
@@ -104,7 +125,9 @@ func probeTLS(ctx context.Context, conn net.Conn, host, apex, www string, deadli
 	res := TLSResult{
 		Version:     formatTLSVersion(state.Version),
 		Cipher:      tls.CipherSuiteName(state.CipherSuite),
+		KeyExchange: groupName(state.CurveID),
 		ChainLength: len(state.PeerCertificates),
+		ChainID:     chainID(state.PeerCertificates),
 		chain:       state.PeerCertificates,
 	}
 	if len(state.PeerCertificates) == 0 {
@@ -112,7 +135,8 @@ func probeTLS(ctx context.Context, conn net.Conn, host, apex, www string, deadli
 		res.Problems = []string{ChainInvalid}
 		return tc, res
 	}
-	res.Chain, res.Error = classifyChain(ctx, state.PeerCertificates, host)
+	verdict := judgeChain(ctx, state.PeerCertificates, host)
+	res.Chain, res.Error, res.verified = verdict.class, verdict.detail, verdict.verified
 	res.Problems = chainProblems(res.Chain, state.PeerCertificates[0], host)
 	res.pkixValid = res.Chain == ChainValid
 	info := certInfo(state.PeerCertificates[0], apex, www)
@@ -139,17 +163,30 @@ func formatTLSVersion(v uint16) string {
 // problem. Expiry is checked explicitly first so that an expired cert on a
 // wrong host is reported as expired, the more urgent fact.
 func classifyChain(ctx context.Context, chain []*x509.Certificate, host string) (string, string) {
+	v := judgeChain(ctx, chain, host)
+	return v.class, v.detail
+}
+
+// chainVerdict is a chain's classification with the path that verified:
+// leaf to trust anchor, as presented or as completed through AIA. verified
+// is nil for a chain no path was built for.
+type chainVerdict struct {
+	class, detail string
+	verified      []*x509.Certificate
+}
+
+func judgeChain(ctx context.Context, chain []*x509.Certificate, host string) chainVerdict {
 	leaf := chain[0]
 	now := time.Now()
 	switch {
 	case now.After(leaf.NotAfter):
-		return ChainExpired, "certificate expired " + leaf.NotAfter.UTC().Format(time.RFC3339)
+		return chainVerdict{class: ChainExpired, detail: "certificate expired " + leaf.NotAfter.UTC().Format(time.RFC3339)}
 	case now.Before(leaf.NotBefore):
-		return ChainNotYetValid, "certificate not valid before " + leaf.NotBefore.UTC().Format(time.RFC3339)
+		return chainVerdict{class: ChainNotYetValid, detail: "certificate not valid before " + leaf.NotBefore.UTC().Format(time.RFC3339)}
 	}
-	err := verifyChain(leaf, chain[1:], host)
+	path, err := verifyChain(leaf, chain[1:], host)
 	if err == nil {
-		return ChainValid, ""
+		return chainVerdict{class: ChainValid, verified: path}
 	}
 	return classifyVerifyError(ctx, err, chain, host)
 }
@@ -187,31 +224,50 @@ func chainProblems(headline string, leaf *x509.Certificate, host string) []strin
 // captured real certificates pin it to the capture time.
 var verifyTime time.Time
 
-func verifyChain(leaf *x509.Certificate, intermediates []*x509.Certificate, host string) error {
+// verifyChain verifies leaf for host and returns the shortest path the
+// verifier built, leaf first and trust anchor last. Which anchor ends the
+// path depends on the trust store of the host running the probe.
+func verifyChain(leaf *x509.Certificate, intermediates []*x509.Certificate, host string) ([]*x509.Certificate, error) {
 	pool := x509.NewCertPool()
 	for _, c := range intermediates {
 		pool.AddCert(c)
 	}
-	_, err := leaf.Verify(x509.VerifyOptions{DNSName: host, Roots: tlsRoots, Intermediates: pool, CurrentTime: verifyTime})
-	return err
+	paths, err := leaf.Verify(x509.VerifyOptions{DNSName: host, Roots: tlsRoots, Intermediates: pool, CurrentTime: verifyTime})
+	if err != nil {
+		return nil, err
+	}
+	return shortestPath(paths), nil
 }
 
-func classifyVerifyError(ctx context.Context, err error, chain []*x509.Certificate, host string) (string, string) {
+// shortestPath picks the path with the fewest certificates; among equals
+// the first the verifier returned.
+func shortestPath(paths [][]*x509.Certificate) []*x509.Certificate {
+	var best []*x509.Certificate
+	for _, p := range paths {
+		if best == nil || len(p) < len(best) {
+			best = p
+		}
+	}
+	return best
+}
+
+func classifyVerifyError(ctx context.Context, err error, chain []*x509.Certificate, host string) chainVerdict {
 	var hostErr x509.HostnameError
 	var authErr x509.UnknownAuthorityError
 	leaf := chain[0]
 	switch {
 	case errors.As(err, &hostErr):
-		return ChainHostnameMismatch, scrubProbeError(err.Error())
+		return chainVerdict{class: ChainHostnameMismatch, detail: scrubProbeError(err.Error())}
 	case errors.As(err, &authErr) && isSelfSigned(leaf):
-		return ChainSelfSigned, "self-signed certificate"
+		return chainVerdict{class: ChainSelfSigned, detail: "self-signed certificate"}
 	case errors.As(err, &authErr):
-		if fetched, completed := completeViaAIA(ctx, leaf, chain[1:], host); completed {
-			return ChainIncomplete, "server did not send the intermediate certificate (fetched via AIA: " + strings.Join(fetched, ", ") + ")"
+		if fetched, path := repairViaAIA(ctx, leaf, chain[1:], host); path != nil {
+			return chainVerdict{class: ChainIncomplete, verified: path,
+				detail: "server did not send the intermediate certificate (fetched via AIA: " + strings.Join(fetched, ", ") + ")"}
 		}
-		return ChainUntrustedRoot, scrubProbeError(err.Error())
+		return chainVerdict{class: ChainUntrustedRoot, detail: scrubProbeError(err.Error())}
 	default:
-		return ChainInvalid, scrubProbeError(err.Error())
+		return chainVerdict{class: ChainInvalid, detail: scrubProbeError(err.Error())}
 	}
 }
 
@@ -238,24 +294,31 @@ const maxAIADepth = 3
 // fetched certificate's own AIA link in turn: the classic "works in
 // browsers, fails elsewhere" incomplete chain. It returns the URLs fetched.
 func completeViaAIA(ctx context.Context, leaf *x509.Certificate, intermediates []*x509.Certificate, host string) ([]string, bool) {
+	fetched, path := repairViaAIA(ctx, leaf, intermediates, host)
+	return fetched, path != nil
+}
+
+// repairViaAIA is completeViaAIA returning the path that verified, nil
+// when none did.
+func repairViaAIA(ctx context.Context, leaf *x509.Certificate, intermediates []*x509.Certificate, host string) ([]string, []*x509.Certificate) {
 	pool := append([]*x509.Certificate{}, intermediates...)
 	var fetched []string
 	for cert := leaf; len(fetched) < maxAIADepth; {
 		if len(cert.IssuingCertificateURL) == 0 || isSelfSigned(cert) {
-			return fetched, false
+			return fetched, nil
 		}
 		issuer, err := fetchIssuer(ctx, cert.IssuingCertificateURL[0])
 		if err != nil {
-			return fetched, false
+			return fetched, nil
 		}
 		fetched = append(fetched, cert.IssuingCertificateURL[0])
 		pool = append(pool, issuer)
-		if verifyChain(leaf, pool, host) == nil {
-			return fetched, true
+		if path, err := verifyChain(leaf, pool, host); err == nil {
+			return fetched, path
 		}
 		cert = issuer
 	}
-	return fetched, false
+	return fetched, nil
 }
 
 // fetchIssuer runs one AIA fetch under its own timeout.
@@ -279,7 +342,6 @@ func parseCertificate(b []byte) (*x509.Certificate, error) {
 
 // certInfo summarises a leaf certificate against the two names under test.
 func certInfo(leaf *x509.Certificate, apex, www string) CertInfo {
-	sum := sha256.Sum256(leaf.Raw)
 	info := CertInfo{
 		Subject:       leaf.Subject.CommonName,
 		Issuer:        issuerName(leaf),
@@ -290,7 +352,7 @@ func certInfo(leaf *x509.Certificate, apex, www string) CertInfo {
 		CoversApex:    leaf.VerifyHostname(apex) == nil,
 		CoversWWW:     leaf.VerifyHostname(www) == nil,
 		Key:           keyDescription(leaf),
-		Fingerprint:   hex.EncodeToString(sum[:]),
+		Fingerprint:   fingerprint(leaf),
 	}
 	for _, n := range leaf.DNSNames {
 		if strings.HasPrefix(n, "*.") {
@@ -344,21 +406,18 @@ func probeOldVersions(ctx context.Context, d dialer, ip netip.Addr, host string,
 	return tls10, tls11
 }
 
+// fingerprint is the SHA-256 of the certificate's DER, in hex.
+func fingerprint(c *x509.Certificate) string {
+	sum := sha256.Sum256(c.Raw)
+	return hex.EncodeToString(sum[:])
+}
+
 // acceptsVersion is true when a handshake capped at ver completes, false
 // when the server turns it down, and nil when the question was never put:
 // a connection that could not be made, or a handshake still unanswered at
 // the deadline, says nothing about which versions the server accepts.
 func acceptsVersion(ctx context.Context, d dialer, ip netip.Addr, host string, ver uint16, timeout time.Duration) *bool {
-	_, err, dialed := handshakeOnce(ctx, d, ip, tlsConfig(host, ver, ver), timeout)
-	switch {
-	case !dialed:
-		return nil
-	case err == nil:
-		return boolPtr(true)
-	case ctx.Err() != nil, isTimeoutErr(err):
-		return nil
-	}
-	return boolPtr(false)
+	return tryHandshake(ctx, d, ip, tlsConfig(host, ver, ver), timeout).accepted
 }
 
 func tcpNetwork(ip netip.Addr) string {

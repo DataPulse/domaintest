@@ -43,7 +43,10 @@ The domain may be given as a U-label (`münchen.de`) or an A-label
 
 1. **DNS records** with `dog`, the DNS client the rest of the DataPulse
    stack uses: A, AAAA, MX, TXT and NS at the apex, A and AAAA for `www.`,
-   plus DS and DNSKEY. Every answer carries its trust level (`secure` /
+   plus DS and DNSKEY. For a signed name the chain of trust is read as
+   well: the DNSKEY and DS sets of every zone from the name's own up to
+   the root (`dnssec.zones`, two to five more lookups; see "Cryptography").
+   Every answer carries its trust level (`secure` /
    `insecure`), which is the resolver's verdict: `secure` when it set AD,
    having authenticated the whole answer, CNAME chain and denial of
    existence included. So a signed `www` CNAME into an unsigned CDN reads
@@ -206,12 +209,31 @@ The domain may be given as a U-label (`münchen.de`) or an A-label
    certificates that differ in validity or in the names they cover.
    `cert_consistent` records whether the leaves are identical; a CDN
    rotating valid certificates for the same names serves different leaves
-   to no effect, and that is not a warning. Two extra handshakes test whether TLS 1.0 and
-   TLS 1.1 are still accepted (`tls10`, `tls11`: true when the handshake
-   completes, false when the server refuses it, null when it was never
-   tested because no connection was made or nothing answered before the
-   deadline; info), and negotiating less than TLS 1.3
-   is info. The main handshake offers only `http/1.1` via ALPN so that the
+   to no effect, and that is not a warning. Five extra handshakes, each on
+   a connection of its own, put the questions the main one cannot answer.
+   Each result is true when the handshake completes, false when the server
+   refuses it, and null when the question was never put because no
+   connection was made or nothing answered before the deadline:
+   - `tls10`, `tls11`: TLS 1.0 and TLS 1.1 are still accepted (info).
+   - `static_rsa_kex`: a handshake offering only RSA key exchange
+     completes. Such a session has no forward secrecy: the certificate's
+     key decrypts a recording of it. This one question is also put
+     to an address whose main handshake failed, since a server that
+     speaks nothing else fails it.
+   - `other_key_cert`: the server holds a second certificate of the other
+     key type (ECDSA or Ed25519 when the main leaf is RSA, RSA otherwise),
+     with `other_key_cert_fingerprint`. The question is put in TLS 1.2,
+     where the cipher suite names the certificate key type, so it is null
+     for a server that speaks only TLS 1.3.
+   - `mlkem1024`: a TLS 1.3 handshake offering only the ML-KEM-1024 groups
+     (SecP384r1MLKEM1024, MLKEM1024) completes; `mlkem1024_group` names the
+     group chosen. A server without TLS 1.3 has no ML-KEM group, so its
+     refusal is false.
+
+   `key_exchange` is the group the main handshake agreed on, by its IANA
+   name (`X25519MLKEM768`, `x25519`, `secp256r1`); the probe offers the
+   hybrid post-quantum groups first, so a classical group there is the
+   server's choice. Negotiating less than TLS 1.3 is info. The main handshake offers only `http/1.1` via ALPN so that the
    HTTP request below can reuse the connection; which versions the address
    serves is reported in `http_versions` (§9).
 7. **HTTP** (`http` on 80, `https` on 443, per address): one `GET /` with
@@ -448,6 +470,137 @@ DNS record data is fetched once; a literal `@server` address fixes the DNS
 transport family. Every DNS lookup goes through `dog` to the configured
 resolver, and its DNSSEC verdict is the resolver's AD bit.
 
+## Cryptography
+
+Every public-key algorithm the domain depends on is reported where it is
+used, and summarised in the top-level `crypto` section. The section is an
+inventory: it restates facts found elsewhere in the report and judges none
+of them, so that a consumer can hold them against whatever profile it
+applies (CNSA 2.0, a browser baseline, its own).
+
+| where | what is read | where it is reported |
+|---|---|---|
+| TLS on 443 | negotiated version and key exchange group; static RSA key exchange; ML-KEM-1024; a second certificate of the other key type | `web.*.tls` per address |
+| certificates | each certificate's key and the algorithm that signed it, for the chain sent and the verified path to the trust anchor | `certificates`, `chains` |
+| QUIC | key exchange group and leaf key | `web.*.quic` per address |
+| MTA-STS policy host | version, cipher, key exchange group and chain of the session the policy was fetched over | `mail.mta_sts.policy_tls` |
+| DNSSEC | every DNSKEY (key tag, role, algorithm, RSA key size) and DS (algorithm, digest type) from the name's zone to the root | `dnssec.zones` |
+| DKIM | key type and RSA key size of each selector found | `mail.dkim.keys` |
+
+No SMTP connection is made, so the certificates and key exchange of the MX
+hosts are not examined. Three things a TLS server may still accept are
+not asked about: finite-field Diffie-Hellman key exchange and its groups
+(the probe offers no such cipher suite), the classical groups other than
+the one the server chose, and the algorithm the server signs the
+handshake with (the leaf's key type is reported, not the hash).
+
+The section holds what an inventory by algorithm calls for (NSA
+cybersecurity advisory PP-26-4956, December 2026, action 1): key
+establishment in `key_exchange`, `mlkem1024` and `static_rsa_kex`;
+certificate keys in `leaf_keys`, `chain_keys` and `anchor_keys`;
+signatures and their hashes in `signatures`; symmetric ciphers in
+`ciphers`; protocol versions in `tls_versions`. A curve is named with its
+key (`ECDSA P-256`, `ECDSA P-384`) and an RSA key carries its size, so
+each entry can be held against a profile as it stands.
+
+`dnssec.zones` is ordered from the zone the name is in up to the root, and
+is absent for a name nothing signs. Zones are found by asking each
+ancestor name for DNSKEY, so a second-level registry zone such as `co.uk`
+appears as its own element:
+
+```json
+"zones": [
+  {"zone": "jschmidt.org", "dnskey": [{"key_tag": 37967, "flags": 257, "role": "ksk", "algorithm": 13}, {"key_tag": 40748, "flags": 256, "role": "zsk", "algorithm": 13}], "ds": [{"key_tag": 37967, "algorithm": 13, "digest_type": 2}]},
+  {"zone": "org", "dnskey": [{"key_tag": 725, "flags": 257, "role": "ksk", "algorithm": 8, "bits": 2048}, {"key_tag": 11859, "flags": 256, "role": "zsk", "algorithm": 8, "bits": 1024}], "ds": [{"key_tag": 725, "algorithm": 8, "digest_type": 2}]},
+  {"zone": ".", "dnskey": [{"key_tag": 20326, "flags": 257, "role": "ksk", "algorithm": 8, "bits": 2048}], "ds": []}
+]
+```
+
+`role` is `ksk` for a zone key with the SEP flag, `zsk` for one without,
+`other` for a key that is not a zone key; `bits` is given for RSA keys;
+`revoked` appears when true. `dnskey` or `ds` is null, with `error`, when
+its lookup did not complete; the root's `ds` is always empty.
+
+### The `crypto` section
+
+A subsection is absent when nothing of its kind was examined. Within a
+subsection every list holds the distinct values seen, sorted, and is never
+null.
+
+```json
+"crypto": {
+  "web": {
+    "tls_versions": ["TLS 1.3"],
+    "ciphers": ["TLS_AES_128_GCM_SHA256"],
+    "key_exchange": ["X25519MLKEM768"],
+    "pq_key_exchange": true,
+    "mlkem1024": false,
+    "static_rsa_kex": true,
+    "leaf_keys": ["ECDSA P-256", "RSA 2048"],
+    "chain_keys": ["ECDSA P-256", "ECDSA P-384", "RSA 2048", "RSA 4096"],
+    "anchor_keys": ["ECDSA P-384"],
+    "signatures": ["ECDSA-SHA256", "ECDSA-SHA384", "SHA256-RSA"]
+  },
+  "quic": {"key_exchange": ["X25519MLKEM768"], "pq_key_exchange": true, "leaf_keys": ["ECDSA P-256"]},
+  "mta_sts": {"tls_versions": ["TLS 1.3"], "ciphers": ["TLS_AES_128_GCM_SHA256"], "key_exchange": ["X25519MLKEM768"], "pq_key_exchange": true, "leaf_keys": ["ECDSA P-256"], "chain_keys": ["ECDSA P-256", "ECDSA P-384"], "anchor_keys": ["ECDSA P-384"], "signatures": ["ECDSA-SHA256", "ECDSA-SHA384"]},
+  "dnssec": {"zone": ["ECDSAP256SHA256"], "ancestors": ["RSASHA256 1024", "RSASHA256 2048"], "ds_digests": ["SHA-256"], "complete": true},
+  "dkim": {"keys": ["rsa 1024", "rsa 2048"]}
+}
+```
+
+- `web` covers the main handshakes of every apex and www address;
+  `mta_sts` the policy fetch; `quic` the completed QUIC handshakes.
+- `ciphers` lists the cipher suites agreed on, by IANA name: the
+  symmetric cipher with its key size, and the handshake hash.
+- `key_exchange` lists the groups agreed on. `pq_key_exchange` is true
+  when every handshake examined agreed on a post-quantum or hybrid group
+  (one with ML-KEM in it), false when any did not, and null when no
+  handshake's group is known. A handshake below TLS 1.3 is classical: no
+  post-quantum group exists there.
+- `mlkem1024` is true when every address accepted the ML-KEM-1024
+  handshake, false when any refused it, and null (the key is then absent)
+  when an address was not asked and none refused. `static_rsa_kex` is true
+  when any address accepted RSA key exchange, false when every address
+  refused it, and null otherwise.
+- `leaf_keys` are the keys of the server certificates, the other-key
+  certificate included. `chain_keys` are the keys of every other
+  certificate of the chains: those sent, and those on the verified path,
+  the trust anchor included. `anchor_keys` are the keys of the trust
+  anchors alone, the roots of trust the verified paths end at; the list
+  is empty when no chain verified. `signatures` are the algorithms that signed
+  those certificates; a self-signed certificate's own signature is left
+  out, since nothing relies on it.
+- `dnssec.zone` lists the signing algorithms of the zone the name is in,
+  `dnssec.ancestors` those of the zones above it up to the root; an RSA
+  algorithm carries its key size. `complete` is false when the keys or DS
+  set of any zone on the way to the root could not be read, so the lists
+  may fall short of what the chain uses.
+- A null or absent value means not determined. Test for `false`
+  explicitly: "not true" also matches every run in which the question
+  could not be put.
+
+Key exchange without a post-quantum part is info (`tls_kex_not_pq`,
+`quic_kex_not_pq`, `mta_sts_kex_not_pq`): it is what most of the web
+serves. So is accepting RSA key exchange (`tls_static_rsa_kex`), which
+about half of the calibration set does for legacy clients (38 of 80 names,
+measured 2026-12-02). Cryptography that is deprecated outright is a
+warning:
+
+- `cert_weak_signature`: a certificate a server sent is signed with MD2,
+  MD5 or SHA-1, or with DSA. `cert_rsa_key_short`: one holds an RSA key under 2048
+  bits. Both skip a self-signed certificate: a root sent along with the
+  chain is trusted from the client's store, and a self-signed leaf is
+  already an error.
+- `dnssec_deprecated_algorithm`: the name's zone is signed, or its DS
+  made, with RSAMD5, DSA, RSASHA1, their NSEC3 variants or GOST (the
+  algorithms RFC 8624 says not to sign with). `dnssec_rsa_key_short`: it
+  has an RSA key under 2048 bits that is not revoked. `dnssec_ds_sha1`
+  (info): the parent publishes a DS for it with a SHA-1 digest.
+
+The DNSSEC codes judge the zone the name is in. The zones above it are in
+`dnssec.zones` and `crypto.dnssec.ancestors`, and raise nothing: their
+keys are the registry's and the root's to change.
+
 ## HSTS preload list
 
 The preload answer comes from Chromium's `transport_security_state_static.json`,
@@ -596,6 +749,7 @@ top-level keys are `domain`, `unicode_domain` (IDN only), `resolver`, `families`
 `tcp_timeout_sec`, `quic_timeout_sec`, `max_time_sec`, `redirect_log` (whether chains were followed), `not_a_zone` and `enclosing_zone`
 (hosts only), `dns`, `dnssec`, `delegation`, `web`, `certificates` (when any address served one), `mail`,
 `nameservers` (zones only), `caa`, `tlsa`, `wildcard`, `rdap` (unless `-no-rdap`),
+`chains` (beside `certificates`), `crypto`,
 `dns_concurrency`, `reserved_addresses` (when any), `hsts_preload`,
 `hsts_preload_covered_by`, `hsts_preload_include_subdomains` and
 `hsts_preload_error` (unless disabled),
@@ -607,11 +761,14 @@ once it has passed through there.
 Each address entry under `web.apex` / `web.www` (`ipv4[]`, `ipv6[]`) has
 `ip`, `80`, `443` (open / refused / timeout / unreachable / error /
 skipped), `http` and `https` (status, location, server, hsts, alt_svc, error),
-`tls` (chain, chain_problems, version, cipher, tls10 and tls11
-(null when untested), cert, chain_length, error), `http_versions` (§9),
+`tls` (chain, chain_problems, version, cipher, key_exchange, tls10, tls11,
+static_rsa_kex, other_key_cert and mlkem1024 (each null when untested),
+other_key_cert_fingerprint, mlkem1024_group, cert, chain_length, chain_id,
+error), `http_versions` (§9),
 `tlsa` (match / mismatch / none, only when TLSA records exist) and
 `quic` (every address: supported, alpn, tls_version, server_addr,
-handshake_ms, and on failure `reason`, `error` and, for `tls_rejected`,
+handshake_ms, for a completed handshake key_exchange, cert_key and
+cert_fingerprint_sha256, and on failure `reason`, `error` and, for `tls_rejected`,
 `tls_alert` / `tls_alert_code`). `reason` is one of `timeout` (nothing
 answered on UDP 443), `tls_rejected` (a QUIC endpoint answered but refused
 the handshake; on a CDN this usually means HTTP/3 is not enabled for the
@@ -624,10 +781,35 @@ hostname, CloudFront sends alert 40 `handshake failure`), `resolve_failed`,
 The certificate fields are per address except the name list: `cert.sans`
 is not repeated on every address that served the certificate but kept
 once under the top-level `certificates`, keyed by the certificate's
-`fingerprint_sha256` (`"certificates": {"<fingerprint>": {"sans": [...]}}`).
-Before 2026-10-06 each address carried its own copy, and the copies were
-most of a report's size. `covers_apex`, `covers_www` and `wildcard` stay
+`fingerprint_sha256`. `covers_apex`, `covers_www` and `wildcard` stay
 on each address.
+
+`certificates` holds every certificate the run met, each once: the leaves,
+the intermediates servers sent, the certificates of each verified path up
+to the trust anchor, the leaf and chain of the other-key handshake, and
+the MTA-STS policy host's. An entry has `cn` (the subject's common name),
+`key` (`RSA 2048`, `ECDSA P-256`, `Ed25519`), `signature` (the algorithm
+its issuer signed it with: `SHA256-RSA`, `ECDSA-SHA384`), `ca` and
+`self_signed` (each only when true) and `sans` (empty for a certificate
+without DNS names). `chains`, keyed by the `chain_id` each address and the
+MTA-STS section carry, lists fingerprints: `served` is what the server
+sent, in order, and `verified` is the path the verifier built from the
+leaf to a trust anchor, or null when no path verified.
+
+```json
+"certificates": {
+  "8c52…72d9": {"cn": "cloudflare.com", "key": "ECDSA P-256", "signature": "ECDSA-SHA256", "sans": ["cloudflare.com", "*.cloudflare.com"]},
+  "1dfc…bf96": {"cn": "WE1", "key": "ECDSA P-256", "signature": "ECDSA-SHA384", "ca": true, "sans": []},
+  "349d…3c7d": {"cn": "GTS Root R4", "key": "ECDSA P-384", "signature": "ECDSA-SHA384", "ca": true, "self_signed": true, "sans": []}
+},
+"chains": {
+  "a8b7516e0d33b1e0": {"served": ["8c52…72d9", "1dfc…bf96", "76b2…b5a7"], "verified": ["8c52…72d9", "1dfc…bf96", "349d…3c7d"]}
+}
+```
+
+The anchor that ends `verified` is the one in the trust store of the host
+running the probe; a client with another store may build another path
+from the same served chain.
 
 `web` is an empty object when the name has no usable addresses (no
 A/AAAA, NXDOMAIN, bogus zone): callers must not assume `web.apex` exists.
@@ -768,8 +950,9 @@ the point.
   recorded rather than scored: an operator's choice to keep TLS 1.0 for
   legacy clients, or a parked name having no MX, means something only
   against a reference that domaintest does not hold.
-- `host` is `apex`, `www`, a nameserver or MX host name, or empty for a
-  finding about the domain as a whole.
+- `host` is `apex`, `www`, a nameserver or MX host name, the MTA-STS
+  policy host (`mta-sts.<domain>`), or empty for a finding about the
+  domain as a whole.
 - `message` is the sentence also found in `errors` (fail) or `warnings`
   (warn); an `info` message is in `findings` only. Messages
   state what was observed and nothing else: no advice, no citations. A
@@ -792,8 +975,8 @@ set.
 | severity | codes |
 |---|---|
 | fail | `zone_unreachable` `apex_nxdomain` `apex_empty` `ns_absent` `lookup_timeout` `lookup_failed` `dnssec_bogus` `resolver_servfail` `resolver_unreachable` `delegation_mismatch` `not_delegated` `delegation_nodata` `delegation_no_answer` `delegation_lame` `delegation_trace_failed` `reserved_address` `ns_reserved_address` `cert_expired` `cert_not_yet_valid` `cert_hostname_mismatch` `cert_self_signed` `cert_incomplete_chain` `cert_untrusted_root` `cert_invalid` `cert_handshake_failed` `http_server_error` `redirect_loop` `redirect_self` `mx_null_mixed` `mx_target_invalid` `mx_target_ip_literal` `mx_target_cname` `mx_target_nxdomain` `mx_target_no_address` `mx_invalid` `dmarc_multiple` `dmarc_policy_missing` `dmarc_policy_unknown` `dmarc_invalid` `spf_multiple` `spf_lookup_limit` `spf_unknown_mechanism` `spf_pass_all` `spf_include_loop` `spf_invalid` `mta_sts_enforce_failed` `mta_sts_enforce_mx_uncovered` `ns_count_low` `ns_cname` `ns_no_address` `ns_lame` `ns_no_answer` `glue_missing` `caa_issuer_denied` `tlsa_mismatch` `dkim_key_too_short` `domain_on_hold` |
-| warn | `reserved_name` `apex_no_address` `web_no_listener` `https_unreachable` `cert_expiry_urgent` (under 7 days) `cert_mismatch_between_addresses` `cert_sibling_uncovered` `http_cleartext` `http_redirect_insecure` `http_server_error_partial` `http_client_error` `redirect_ends_error` `redirect_hop_limit` `redirect_broken` `redirect_downgrade` `http_response_inconsistent` `spf_absent` `dmarc_absent` `dmarc_unknown` `spf_void_limit` `spf_no_all` `spf_ptr_deprecated` `spf_neutral_all` `spf_include_invalid` `spf_include_missing` `spf_include_unchecked` `spf_problem` `dmarc_pct_invalid` `dmarc_subdomain_policy_unknown` `mx_target_unresolved` `dkim_selector_revoked` `dkim_wildcard` `mta_sts_failed` `mta_sts_mx_uncovered` `dnssec_dnskey_no_ds` `dnssec_unknown` `ns_partial_answer` `ns_no_tcp` `ns_no_edns` `ns_same_v4_24` `ns_unaudited` `ns_none_reached` `glue_differs` `hsts_preload_header_missing` `hsts_preload_header_weak` `dkim_key_invalid` `h3_advertised_unreachable` `http_port80_partial` `domain_pending_deletion` |
-| info | `not_a_zone` `reserved_nxdomain` `www_nxdomain` `www_no_address` `www_wildcard` `aaaa_absent` `mx_absent` `mx_null` `cert_expiry_soon` (7 to 29 days) `tls_legacy_versions` `tls13_absent` `hsts_short_max_age` `hsts_preload_directive_unmet` `hsts_preload_unknown` `http_cleartext_preloaded` `http_redirect_insecure_preloaded` `http_probe_refused` `https_not_verified` `dmarc_policy_none` `dmarc_partial_pct` `spf_txt_over_udp_limit` `spf_txt_near_udp_limit` `spf_include_txt_over_udp_limit` `soa_serial_differs` `ns_same_v6_48` `tlsa_unsigned_zone` `quic_partial` `address_not_probed_reserved` `run_deadline_reached` `dnssec_unsigned` `caa_absent` `mta_sts_absent` `tls_rpt_absent` `http1_1_absent` `http2_absent` `http2_partial` `http3_absent` `http_redirect_temporary` `dkim_key_weak` `spf_redundant_ip` `ns_single_domain` `dkim_selector_dangling` `rdap_lookup_failed` |
+| warn | `reserved_name` `apex_no_address` `web_no_listener` `https_unreachable` `cert_expiry_urgent` (under 7 days) `cert_mismatch_between_addresses` `cert_sibling_uncovered` `http_cleartext` `http_redirect_insecure` `http_server_error_partial` `http_client_error` `redirect_ends_error` `redirect_hop_limit` `redirect_broken` `redirect_downgrade` `http_response_inconsistent` `spf_absent` `dmarc_absent` `dmarc_unknown` `spf_void_limit` `spf_no_all` `spf_ptr_deprecated` `spf_neutral_all` `spf_include_invalid` `spf_include_missing` `spf_include_unchecked` `spf_problem` `dmarc_pct_invalid` `dmarc_subdomain_policy_unknown` `mx_target_unresolved` `dkim_selector_revoked` `dkim_wildcard` `mta_sts_failed` `mta_sts_mx_uncovered` `dnssec_dnskey_no_ds` `dnssec_unknown` `ns_partial_answer` `ns_no_tcp` `ns_no_edns` `ns_same_v4_24` `ns_unaudited` `ns_none_reached` `glue_differs` `hsts_preload_header_missing` `hsts_preload_header_weak` `dkim_key_invalid` `h3_advertised_unreachable` `http_port80_partial` `domain_pending_deletion` `cert_weak_signature` `cert_rsa_key_short` `dnssec_deprecated_algorithm` `dnssec_rsa_key_short` |
+| info | `not_a_zone` `reserved_nxdomain` `www_nxdomain` `www_no_address` `www_wildcard` `aaaa_absent` `mx_absent` `mx_null` `cert_expiry_soon` (7 to 29 days) `tls_legacy_versions` `tls13_absent` `hsts_short_max_age` `hsts_preload_directive_unmet` `hsts_preload_unknown` `http_cleartext_preloaded` `http_redirect_insecure_preloaded` `http_probe_refused` `https_not_verified` `dmarc_policy_none` `dmarc_partial_pct` `spf_txt_over_udp_limit` `spf_txt_near_udp_limit` `spf_include_txt_over_udp_limit` `soa_serial_differs` `ns_same_v6_48` `tlsa_unsigned_zone` `quic_partial` `address_not_probed_reserved` `run_deadline_reached` `dnssec_unsigned` `caa_absent` `mta_sts_absent` `tls_rpt_absent` `http1_1_absent` `http2_absent` `http2_partial` `http3_absent` `http_redirect_temporary` `dkim_key_weak` `spf_redundant_ip` `ns_single_domain` `dkim_selector_dangling` `rdap_lookup_failed` `tls_kex_not_pq` `quic_kex_not_pq` `mta_sts_kex_not_pq` `tls_static_rsa_kex` `dnssec_ds_sha1` |
 
 `host` names the probed name a finding is about when apex and www can
 differ: web, TLS, HTTP versions, CAA verdicts and address facts (`apex`,
@@ -974,7 +1157,8 @@ carry `public_suffix: true`.
 - A DNSSEC-validating resolver (see §1).
 - `quicprobe` on `PATH`, at `../quicprobe/quicprobe` next to the binary or
   the working directory, or given with `-quicprobe`. It must support the
-  `-ip` and `-t` flags.
+  `-ip` and `-t` flags. The QUIC key exchange and leaf key are reported
+  when it prints `key_exchange`, `cert_key` and `cert_fingerprint_sha256`.
 - openrdap's `rdap` CLI on `PATH`, or given with `-rdap`, for the
   registration status (built from upstream 64c8c7d on the workers). Without
   it the run completes and says the status is unknown.
@@ -989,7 +1173,7 @@ off-site; the most representative healthy web domain), jschmidt.org
 MX; captured while one of its registrar's nameservers was unreachable
 from the capturing host, so it also shows a nameserver error),
 expired.badssl.com (certificate errors on a host inside a zone) and
-dnssec-failed.org (DNSSEC bogus), datapulse-nonexistent-7f3a9c.com (a name that does not exist) and gist.github.com (a host inside a zone, not registrable), the last two captured live on 2026-10-19. The calibration fixtures, captured live
+dnssec-failed.org (DNSSEC bogus), datapulse-nonexistent-7f3a9c.com (a name that does not exist) and gist.github.com (a host inside a zone, not registrable), the last two captured live on 2026-10-19. cloudflare.com (both certificate key types, RSA key exchange accepted, a signed zone), gmail.com (an MTA-STS policy fetch, ML-KEM-1024 accepted) and nominet.co.uk (a chain of trust through `co.uk` and `uk`) were captured live on 2026-12-02 and carry the `crypto`, `chains` and `dnssec.zones` sections. The calibration fixtures, captured live
 on 2026-10-05, are google.com, microsoft.com, facebook.com, oracle.com,
 sap.com, icann.org, wikipedia.org, nic.cz, docs.github.com and
 app.slack.com. Alongside them are parked defensive registrations from a
@@ -1015,7 +1199,9 @@ Unit tests never touch the network: DNS answers come from captured
 `dog`/`dig` output under `testdata/` (`testdata/dog/README.md` says where
 each dog capture came from), RDAP answers from captured `rdap` CLI output
 (`testdata/rdap/README.md`), TLS and HTTP behaviour from local
-`httptest` servers with certificates minted in-test, and the badssl.com,
+`httptest` servers with certificates minted in-test (chain and signature
+facts from real certificates under `testdata/certs/`, DNSSEC keys from the
+captures under `testdata/dog/chain/`), and the badssl.com,
 DANE, wildcard and reserved-address cases run live only in the integration
 suite.
 

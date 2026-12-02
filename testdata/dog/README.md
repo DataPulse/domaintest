@@ -36,3 +36,11 @@ Captured from 1.1.1.1 (validating) on 2026-10-07, for the google.com DKIM
 report: `mail/dkim_20251104_google_com.json` (google.com's active RSA key,
 at a dated selector the probe does not try) and
 `mail/dkim_google_google_com_nxdomain.json` (NXDOMAIN at `google`).
+
+`chain/` holds the DNSSEC chain-of-trust answers, captured from 1.1.1.1
+(validating) on 2026-12-02: the DNSKEY sets of the root, `org`, `uk`,
+`co.uk`, `jschmidt.org` and `nominet.co.uk`, the DS sets of all but the
+root, and `www_jschmidt_org_dnskey.json`, the NODATA answer a host inside
+a zone gives. `dig +multi` printed the same key tags for these keys on the
+same day (root 20326 and 38696, org 725, co.uk 11810). `org` signs with
+1024-bit RSA zone keys, which is why it serves as the short-key case.

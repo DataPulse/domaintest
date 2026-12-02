@@ -375,11 +375,13 @@ func TestMTASTS(t *testing.T) {
 	old := policyFetcher
 	t.Cleanup(func() { policyFetcher = old })
 	lookup := indexLookup(t)
-	policyFetcher = func(context.Context, string, time.Duration, lookupFn) (string, error) { return policy, nil }
+	policyFetcher = func(context.Context, string, time.Duration, lookupFn) (policyFetch, error) {
+		return policyFetch{body: policy}, nil
+	}
 	got := checkMTASTS(context.Background(), "gmail.com", dogFixture(t, "dog/mail/mta_sts_gmail.json", "TXT"), []string{"gmail-smtp-in.l.google.com."}, time.Second, lookup)
 	check(t, "fetched and covered", got.MXCovered, true)
-	policyFetcher = func(context.Context, string, time.Duration, lookupFn) (string, error) {
-		return "", errors.New("Get https://mta-sts.gmail.com/: dial tcp: lookup mta-sts.gmail.com on 10.0.0.2:53: no such host")
+	policyFetcher = func(context.Context, string, time.Duration, lookupFn) (policyFetch, error) {
+		return policyFetch{}, errors.New("Get https://mta-sts.gmail.com/: dial tcp: lookup mta-sts.gmail.com on 10.0.0.2:53: no such host")
 	}
 	got = checkMTASTS(context.Background(), "gmail.com", dogFixture(t, "dog/mail/mta_sts_gmail.json", "TXT"), nil, time.Second, lookup)
 	check(t, "fetch error kept", strings.Contains(got.Error, "no such host"), true)
@@ -601,7 +603,7 @@ func TestFetchMTASTSPolicy_TriesEveryAddress(t *testing.T) {
 	}
 	body, err := fetchMTASTSPolicy(context.Background(), "example.com", 2*time.Second, lookup)
 	check(t, "fetched", err, nil)
-	check(t, "policy", strings.Contains(body, "mode: enforce"), true)
+	check(t, "policy", strings.Contains(body.body, "mode: enforce"), true)
 }
 
 // A policy host that resolves only to reserved addresses is not contacted.

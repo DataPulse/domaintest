@@ -1,0 +1,1 @@
+{"supported":true,"alpn":"h3","tls_version":"TLS 1.3","server_addr":"142.251.41.142:443","family":"ipv4","target_ip":"142.251.41.142","handshake_ms":27,"key_exchange":"X25519MLKEM768","cert_key":"ECDSA P-256","cert_fingerprint_sha256":"2b1e9fec6eadf7a870af643f924fbb952f8cc675a93f33926c5e9b392ec574f2"}

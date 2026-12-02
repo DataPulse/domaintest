@@ -54,23 +54,26 @@ type Report struct {
 	MaxTimeSec     int      `json:"max_time_sec"`
 	// RedirectLog says whether redirect chains were followed (-redirectlog).
 	// Without it no host carries `redirects`, and no chain finding can fire.
-	RedirectLog          bool                 `json:"redirect_log"`
-	DNS                  DNSSection           `json:"dns"`
-	DNSSEC               DNSSECReport         `json:"dnssec"`
-	Delegation           Delegation           `json:"delegation"`
-	Web                  WebSection           `json:"web"`
-	Certificates         map[string]CertNames `json:"certificates,omitempty"` // by fingerprint_sha256
-	Mail                 *MailReport          `json:"mail,omitempty"`
-	Nameservers          *NSReport            `json:"nameservers,omitempty"`
-	CAA                  *CAAReport           `json:"caa,omitempty"`
-	TLSA                 *TLSAReport          `json:"tlsa,omitempty"`
-	Wildcard             *WildcardReport      `json:"wildcard,omitempty"`
-	RDAP                 *RDAPReport          `json:"rdap,omitempty"`
-	ReservedAddresses    []string             `json:"reserved_addresses,omitempty"`
-	HSTSPreload          string               `json:"hsts_preload,omitempty"`
-	HSTSPreloadCoveredBy string               `json:"hsts_preload_covered_by,omitempty"`
-	HSTSPreloadPolicy    string               `json:"hsts_preload_policy,omitempty"`
-	HSTSPreloadError     string               `json:"hsts_preload_error,omitempty"`
+	RedirectLog  bool                  `json:"redirect_log"`
+	DNS          DNSSection            `json:"dns"`
+	DNSSEC       DNSSECReport          `json:"dnssec"`
+	Delegation   Delegation            `json:"delegation"`
+	Web          WebSection            `json:"web"`
+	Certificates map[string]CertFacts  `json:"certificates,omitempty"` // by fingerprint_sha256
+	Chains       map[string]ChainFacts `json:"chains,omitempty"`       // by chain_id
+	Mail         *MailReport           `json:"mail,omitempty"`
+	Nameservers  *NSReport             `json:"nameservers,omitempty"`
+	CAA          *CAAReport            `json:"caa,omitempty"`
+	TLSA         *TLSAReport           `json:"tlsa,omitempty"`
+	Wildcard     *WildcardReport       `json:"wildcard,omitempty"`
+	RDAP         *RDAPReport           `json:"rdap,omitempty"`
+	// Crypto is the inventory of public-key cryptography in use.
+	Crypto               *CryptoReport `json:"crypto,omitempty"`
+	ReservedAddresses    []string      `json:"reserved_addresses,omitempty"`
+	HSTSPreload          string        `json:"hsts_preload,omitempty"`
+	HSTSPreloadCoveredBy string        `json:"hsts_preload_covered_by,omitempty"`
+	HSTSPreloadPolicy    string        `json:"hsts_preload_policy,omitempty"`
+	HSTSPreloadError     string        `json:"hsts_preload_error,omitempty"`
 	// HSTSPreloadIncludeSubdomains is whether the entry that preloads the
 	// domain covers its subdomains, www among them; absent when the domain
 	// is not preloaded.
@@ -115,13 +118,9 @@ type HostWeb struct {
 	CertConsistent *bool                     `json:"cert_consistent,omitempty"`
 }
 
-// CertNames is one certificate's name list, kept once per report.
-type CertNames struct {
-	SANs []string `json:"sans"`
-}
-
 // hoistCertNames moves each certificate's SAN list out of the per-address
-// entries into rep.Certificates, keyed by fingerprint. A certificate served
+// entries into rep.Certificates, keyed by fingerprint, beside the facts
+// registerCertificates keeps there. A certificate served
 // on many addresses carried its whole list on every one: wikipedia.org's 41
 // names on 4 addresses for apex and www made most of a 15 KB report, paid
 // for in tokens by every LLM reading it (2026-10-06 tester report). Nothing
@@ -134,10 +133,10 @@ func hoistCertNames(rep *Report) {
 			}
 			c := a.TLS.Cert
 			if rep.Certificates == nil {
-				rep.Certificates = map[string]CertNames{}
+				rep.Certificates = map[string]CertFacts{}
 			}
 			if _, seen := rep.Certificates[c.Fingerprint]; !seen {
-				rep.Certificates[c.Fingerprint] = CertNames{SANs: nonNil(c.SANs)}
+				rep.Certificates[c.Fingerprint] = CertFacts{Key: c.Key, SANs: nonNil(c.SANs)}
 			}
 			c.SANs = nil
 		}
@@ -188,8 +187,8 @@ const (
 
 // Finding is one structured result. Code is stable once shipped: consumers
 // key on it rather than on Message, which is free to be reworded. Host is
-// "apex", "www", a nameserver or MX host name, or empty for a finding about
-// the domain as a whole.
+// "apex", "www", a nameserver or MX host name, the MTA-STS policy host, or
+// empty for a finding about the domain as a whole.
 type Finding struct {
 	Code     string `json:"code"`
 	Severity string `json:"severity"`
@@ -810,6 +809,7 @@ func (f *findings) deepFindings(rep *Report) {
 	f.caaFindings(rep.CAA)
 	f.tlsaFindings(rep.TLSA)
 	f.preloadFindings(rep)
+	f.cryptoFindings(rep)
 }
 
 // ------------------------------------------------------------ deep checks

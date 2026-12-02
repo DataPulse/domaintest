@@ -32,23 +32,32 @@ type QUICResult struct {
 	TLSAlert     string `json:"tls_alert,omitempty"`
 	TLSAlertCode int    `json:"tls_alert_code,omitempty"`
 	Error        string `json:"error,omitempty"`
+	// KeyExchange, CertKey and CertFingerprint describe a completed
+	// handshake: the group agreed on and the leaf certificate. Empty when
+	// the quicprobe build does not report them.
+	KeyExchange     string `json:"key_exchange,omitempty"`
+	CertKey         string `json:"cert_key,omitempty"`
+	CertFingerprint string `json:"cert_fingerprint_sha256,omitempty"`
 }
 
 // UnmarshalJSON accepts the full quicprobe object (including the fields we
 // hide on output).
 func (q *QUICResult) UnmarshalJSON(b []byte) error {
 	var raw struct {
-		Supported    bool   `json:"supported"`
-		ALPN         string `json:"alpn"`
-		TLSVersion   string `json:"tls_version"`
-		ServerAddr   string `json:"server_addr"`
-		Family       string `json:"family"`
-		TargetIP     string `json:"target_ip"`
-		HandshakeMs  int64  `json:"handshake_ms"`
-		Reason       string `json:"reason"`
-		TLSAlert     string `json:"tls_alert"`
-		TLSAlertCode int    `json:"tls_alert_code"`
-		Error        string `json:"error"`
+		Supported       bool   `json:"supported"`
+		ALPN            string `json:"alpn"`
+		TLSVersion      string `json:"tls_version"`
+		ServerAddr      string `json:"server_addr"`
+		Family          string `json:"family"`
+		TargetIP        string `json:"target_ip"`
+		HandshakeMs     int64  `json:"handshake_ms"`
+		Reason          string `json:"reason"`
+		TLSAlert        string `json:"tls_alert"`
+		TLSAlertCode    int    `json:"tls_alert_code"`
+		Error           string `json:"error"`
+		KeyExchange     string `json:"key_exchange"`
+		CertKey         string `json:"cert_key"`
+		CertFingerprint string `json:"cert_fingerprint_sha256"`
 	}
 	if err := json.Unmarshal(b, &raw); err != nil {
 		return err

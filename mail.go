@@ -686,6 +686,45 @@ type MTASTS struct {
 	PolicyOK  bool     `json:"policy_ok"`
 	MXCovered bool     `json:"mx_covered"`
 	Error     string   `json:"error,omitempty"`
+	// PolicyTLS describes the verified TLS session the policy was fetched
+	// over. Absent when no such session was made.
+	PolicyTLS *PolicyTLS `json:"policy_tls,omitempty"`
+	served    []*x509.Certificate
+	verified  []*x509.Certificate
+}
+
+// PolicyTLS is the cryptography of the MTA-STS policy fetch. ChainID keys
+// Report.Chains.
+type PolicyTLS struct {
+	Version     string `json:"version"`
+	Cipher      string `json:"cipher"`
+	KeyExchange string `json:"key_exchange,omitempty"`
+	Fingerprint string `json:"fingerprint_sha256"`
+	ChainID     string `json:"chain_id"`
+}
+
+// policyFetch is a policy fetch's outcome: the body, and the state of the
+// TLS session whenever one was established, also when the fetch then
+// failed (an HTTP 404 still came over a verified session).
+type policyFetch struct {
+	body string
+	tls  *tls.ConnectionState
+}
+
+// setTLS records the session's facts and keeps its certificates.
+func (m *MTASTS) setTLS(state *tls.ConnectionState) {
+	if state == nil || len(state.PeerCertificates) == 0 {
+		return
+	}
+	m.served = state.PeerCertificates
+	m.verified = shortestPath(state.VerifiedChains)
+	m.PolicyTLS = &PolicyTLS{
+		Version:     formatTLSVersion(state.Version),
+		Cipher:      tls.CipherSuiteName(state.CipherSuite),
+		KeyExchange: groupName(state.CurveID),
+		Fingerprint: fingerprint(state.PeerCertificates[0]),
+		ChainID:     chainID(state.PeerCertificates),
+	}
 }
 
 // parseMTASTSRecord reads the _mta-sts TXT.
@@ -772,15 +811,15 @@ var mtaSTSDialer dialer = &netDialer{}
 // Every public address is tried at once and the first to connect serves
 // the fetch: a host with one dead address of several still has a policy.
 // Reserved addresses are never contacted, as for the web probes.
-func fetchMTASTSPolicy(ctx context.Context, domain string, timeout time.Duration, lookup lookupFn) (string, error) {
+func fetchMTASTSPolicy(ctx context.Context, domain string, timeout time.Duration, lookup lookupFn) (policyFetch, error) {
 	host := "mta-sts." + domain
 	all := append(lookup(host, "A").Addrs(), lookup(host, "AAAA").Addrs()...)
 	addrs, reserved := splitReserved(all)
 	switch {
 	case len(addrs) == 0 && len(reserved) > 0:
-		return "", fmt.Errorf("%s has only reserved addresses (%s)", host, strings.Join(reserved, ", "))
+		return policyFetch{}, fmt.Errorf("%s has only reserved addresses (%s)", host, strings.Join(reserved, ", "))
 	case len(addrs) == 0:
-		return "", fmt.Errorf("%s has no address", host)
+		return policyFetch{}, fmt.Errorf("%s has no address", host)
 	}
 	client := &http.Client{
 		Timeout: timeout,
@@ -794,18 +833,18 @@ func fetchMTASTSPolicy(ctx context.Context, domain string, timeout time.Duration
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://"+host+"/.well-known/mta-sts.txt", nil)
 	if err != nil {
-		return "", err
+		return policyFetch{}, err
 	}
 	resp, err := client.Do(req)
 	if err != nil {
-		return "", err
+		return policyFetch{}, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return "", fmt.Errorf("HTTP %d", resp.StatusCode)
+		return policyFetch{tls: resp.TLS}, fmt.Errorf("HTTP %d", resp.StatusCode)
 	}
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
-	return string(body), err
+	return policyFetch{body: string(body), tls: resp.TLS}, err
 }
 
 // dialFirst connects to every address at once and returns the first
@@ -852,12 +891,13 @@ func checkMTASTS(ctx context.Context, domain string, rec Lookup, mxHosts []strin
 	if !m.Record {
 		return &m
 	}
-	body, err := policyFetcher(ctx, domain, timeout, lookup)
+	fetched, err := policyFetcher(ctx, domain, timeout, lookup)
+	m.setTLS(fetched.tls)
 	if err != nil {
 		m.Error = "policy fetch failed: " + scrubProbeError(err.Error())
 		return &m
 	}
-	parseMTASTSPolicy(body, &m)
+	parseMTASTSPolicy(fetched.body, &m)
 	if !m.PolicyOK {
 		m.Error = firstNonEmpty(m.Error, "policy file is not a valid STSv1 policy")
 		return &m

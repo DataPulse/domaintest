@@ -32,19 +32,33 @@ var codeShape = regexp.MustCompile(`^[a-z][a-z0-9]*(_[a-z0-9]+)*$`)
 
 // A code is a promise about severity as well as meaning: a consumer that
 // learns apex_nxdomain is a fail must never meet it as info. Every code
-// literal in report.go is checked against every other use of it.
+// literal in the source is checked against every other use of it.
 func TestFindings_OneSeverityPerCode(t *testing.T) {
-	src, err := os.ReadFile("report.go")
+	files, err := filepath.Glob("*.go")
 	if err != nil {
 		t.Fatal(err)
 	}
 	seen := map[string]string{}
 	use := regexp.MustCompile(`f\.(fail|warn|info)\("([a-z0-9_]+)"`)
-	for _, m := range use.FindAllStringSubmatch(string(src), -1) {
-		if prev, ok := seen[m[2]]; ok && prev != m[1] {
-			t.Errorf("code %s is both %s and %s", m[2], prev, m[1])
+	for _, file := range files {
+		if strings.HasSuffix(file, "_test.go") {
+			continue
 		}
-		seen[m[2]] = m[1]
+		src, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, m := range use.FindAllStringSubmatch(string(src), -1) {
+			if prev, ok := seen[m[2]]; ok && prev != m[1] {
+				t.Errorf("code %s is both %s and %s", m[2], prev, m[1])
+			}
+			seen[m[2]] = m[1]
+		}
+	}
+	for _, code := range []string{"apex_nxdomain", "tls_kex_not_pq", "dnssec_rsa_key_short"} {
+		if seen[code] == "" {
+			t.Errorf("the scan missed %s", code)
+		}
 	}
 	for _, c := range spfClasses {
 		if prev, ok := seen[c.code]; ok && prev != c.sev {

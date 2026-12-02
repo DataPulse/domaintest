@@ -1,0 +1,1146 @@
+{
+  "version": "9930cb7730bc5cd21f136cf2700d164401fffa18-dirty",
+  "timestamp": "2026-12-02T19:55:46Z",
+  "domain": "nominet.co.uk",
+  "resolver": "system",
+  "families": [
+    "ipv4",
+    "ipv6"
+  ],
+  "timeout_sec": 3,
+  "tcp_timeout_sec": 2,
+  "dns_concurrency": 16,
+  "quic_timeout_sec": 2,
+  "max_time_sec": 18,
+  "redirect_log": false,
+  "dns": {
+    "apex": {
+      "A": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "162.159.134.42"
+        ]
+      },
+      "AAAA": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "2606:4700:7::a29f:872a",
+          "2a01:618:8009:0:91a:97c:7a3:922c",
+          "2606:4700:7::a29f:862a"
+        ]
+      },
+      "MX": {
+        "status": "nxrrset",
+        "trust": "secure"
+      },
+      "NS": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "dee.ns.cloudflare.com.",
+          "curt.ns.cloudflare.com."
+        ]
+      },
+      "TXT": {
+        "status": "ok",
+        "trust": "secure",
+        "records": [
+          "ca3-78a623e66408463b8ade872cf0315f71",
+          "v=spf1 -all"
+        ]
+      }
+    },
+    "www": {
+      "A": {
+        "status": "ok",
+        "trust": "insecure",
+        "records": [
+          "162.159.134.42",
+          "162.159.135.42"
+        ],
+        "cname": [
+          "nominet.hosting.kinsta.cloud."
+        ]
+      },
+      "AAAA": {
+        "status": "ok",
+        "trust": "insecure",
+        "records": [
+          "2606:4700:7::a29f:872a",
+          "2606:4700:7::a29f:862a"
+        ],
+        "cname": [
+          "nominet.hosting.kinsta.cloud."
+        ]
+      }
+    },
+    "resolver_reachable": {
+      "ipv4": "yes",
+      "ipv6": "skipped: resolver has no ipv6 address"
+    },
+    "resolver_validates": true
+  },
+  "dnssec": {
+    "state": "secure",
+    "ds": true,
+    "dnskey": true,
+    "zones": [
+      {
+        "zone": "nominet.co.uk",
+        "dnskey": [
+          {
+            "key_tag": 2371,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 13
+          },
+          {
+            "key_tag": 34505,
+            "flags": 256,
+            "role": "zsk",
+            "algorithm": 13
+          }
+        ],
+        "ds": [
+          {
+            "key_tag": 2371,
+            "algorithm": 13,
+            "digest_type": 2
+          }
+        ]
+      },
+      {
+        "zone": "co.uk",
+        "dnskey": [
+          {
+            "key_tag": 11810,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 8,
+            "bits": 2048
+          },
+          {
+            "key_tag": 44346,
+            "flags": 256,
+            "role": "zsk",
+            "algorithm": 8,
+            "bits": 2048
+          }
+        ],
+        "ds": [
+          {
+            "key_tag": 11810,
+            "algorithm": 8,
+            "digest_type": 2
+          }
+        ]
+      },
+      {
+        "zone": "uk",
+        "dnskey": [
+          {
+            "key_tag": 43876,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 8,
+            "bits": 2048
+          },
+          {
+            "key_tag": 64744,
+            "flags": 256,
+            "role": "zsk",
+            "algorithm": 8,
+            "bits": 2048
+          }
+        ],
+        "ds": [
+          {
+            "key_tag": 43876,
+            "algorithm": 8,
+            "digest_type": 2
+          }
+        ]
+      },
+      {
+        "zone": ".",
+        "dnskey": [
+          {
+            "key_tag": 8763,
+            "flags": 256,
+            "role": "zsk",
+            "algorithm": 8,
+            "bits": 2048
+          },
+          {
+            "key_tag": 20326,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 8,
+            "bits": 2048
+          },
+          {
+            "key_tag": 38696,
+            "flags": 257,
+            "role": "ksk",
+            "algorithm": 8,
+            "bits": 2048
+          }
+        ],
+        "ds": []
+      }
+    ]
+  },
+  "delegation": {
+    "status": "match",
+    "parent_ns": [
+      "curt.ns.cloudflare.com.",
+      "dee.ns.cloudflare.com."
+    ],
+    "parent_server": "nsc.nic.uk",
+    "child_ns": [
+      "curt.ns.cloudflare.com.",
+      "dee.ns.cloudflare.com."
+    ],
+    "child_server": "dee.ns.cloudflare.com"
+  },
+  "web": {
+    "apex": {
+      "ipv4": [
+        {
+          "ip": "162.159.134.42",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://nominet.co.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 63072000,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://nominet.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 0,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": false,
+            "cert": {
+              "subject": "nominet.co.uk",
+              "issuer": "WE1",
+              "not_before": "2026-10-08T10:52:11Z",
+              "not_after": "2027-01-06T11:52:07Z",
+              "days_remaining": 34,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+            },
+            "chain_length": 3,
+            "chain_id": "8478b6eb3d4bcf93"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "162.159.134.42:443",
+            "handshake_ms": 23,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        }
+      ],
+      "ipv6": [
+        {
+          "ip": "2606:4700:7::a29f:872a",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://nominet.co.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 63072000,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://nominet.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 0,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": false,
+            "cert": {
+              "subject": "nominet.co.uk",
+              "issuer": "WE1",
+              "not_before": "2026-10-08T10:52:11Z",
+              "not_after": "2027-01-06T11:52:07Z",
+              "days_remaining": 34,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+            },
+            "chain_length": 3,
+            "chain_id": "8478b6eb3d4bcf93"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700:7::a29f:872a]:443",
+            "handshake_ms": 27,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        },
+        {
+          "ip": "2a01:618:8009:0:91a:97c:7a3:922c",
+          "80": "open",
+          "443": "timeout",
+          "http": {
+            "status": 301,
+            "location": "https://www.nominet.uk",
+            "server": "BigIP"
+          },
+          "quic": {
+            "supported": false,
+            "handshake_ms": 2000,
+            "reason": "timeout",
+            "error": "context deadline exceeded"
+          },
+          "http_versions": {
+            "http1_1": null,
+            "http2": null,
+            "http3": null,
+            "h3_advertised": null
+          }
+        },
+        {
+          "ip": "2606:4700:7::a29f:862a",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://nominet.co.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 63072000,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://nominet.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 0,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": false,
+            "cert": {
+              "subject": "nominet.co.uk",
+              "issuer": "WE1",
+              "not_before": "2026-10-08T10:52:11Z",
+              "not_after": "2027-01-06T11:52:07Z",
+              "days_remaining": 34,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+            },
+            "chain_length": 3,
+            "chain_id": "8478b6eb3d4bcf93"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700:7::a29f:862a]:443",
+            "handshake_ms": 32,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        }
+      ],
+      "cert_consistent": true
+    },
+    "www": {
+      "ipv4": [
+        {
+          "ip": "162.159.134.42",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.nominet.co.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 63072000,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://nominet.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 0,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": false,
+            "cert": {
+              "subject": "nominet.co.uk",
+              "issuer": "WE1",
+              "not_before": "2026-10-08T10:52:11Z",
+              "not_after": "2027-01-06T11:52:07Z",
+              "days_remaining": 34,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+            },
+            "chain_length": 3,
+            "chain_id": "8478b6eb3d4bcf93"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "162.159.134.42:443",
+            "handshake_ms": 27,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        },
+        {
+          "ip": "162.159.135.42",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.nominet.co.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 63072000,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://nominet.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 0,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": false,
+            "cert": {
+              "subject": "nominet.co.uk",
+              "issuer": "WE1",
+              "not_before": "2026-10-08T10:52:11Z",
+              "not_after": "2027-01-06T11:52:07Z",
+              "days_remaining": 34,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+            },
+            "chain_length": 3,
+            "chain_id": "8478b6eb3d4bcf93"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "162.159.135.42:443",
+            "handshake_ms": 39,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        }
+      ],
+      "ipv6": [
+        {
+          "ip": "2606:4700:7::a29f:872a",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.nominet.co.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 63072000,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://nominet.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 0,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": false,
+            "cert": {
+              "subject": "nominet.co.uk",
+              "issuer": "WE1",
+              "not_before": "2026-10-08T10:52:11Z",
+              "not_after": "2027-01-06T11:52:07Z",
+              "days_remaining": 34,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+            },
+            "chain_length": 3,
+            "chain_id": "8478b6eb3d4bcf93"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700:7::a29f:872a]:443",
+            "handshake_ms": 41,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        },
+        {
+          "ip": "2606:4700:7::a29f:862a",
+          "80": "open",
+          "443": "open",
+          "http": {
+            "status": 301,
+            "location": "https://www.nominet.co.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 63072000,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "https": {
+            "status": 301,
+            "location": "https://nominet.uk/",
+            "server": "cloudflare",
+            "hsts": {
+              "max_age": 0,
+              "include_subdomains": false,
+              "preload": false
+            },
+            "alt_svc": "h3=\":443\"; ma=86400"
+          },
+          "tls": {
+            "chain": "valid",
+            "chain_problems": [],
+            "version": "TLS 1.3",
+            "cipher": "TLS_AES_128_GCM_SHA256",
+            "tls10": true,
+            "tls11": true,
+            "key_exchange": "X25519MLKEM768",
+            "static_rsa_kex": false,
+            "other_key_cert": false,
+            "mlkem1024": false,
+            "cert": {
+              "subject": "nominet.co.uk",
+              "issuer": "WE1",
+              "not_before": "2026-10-08T10:52:11Z",
+              "not_after": "2027-01-06T11:52:07Z",
+              "days_remaining": 34,
+              "covers_apex": true,
+              "covers_www": true,
+              "wildcard": true,
+              "key": "ECDSA P-256",
+              "fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+            },
+            "chain_length": 3,
+            "chain_id": "8478b6eb3d4bcf93"
+          },
+          "quic": {
+            "supported": true,
+            "alpn": "h3",
+            "tls_version": "TLS 1.3",
+            "server_addr": "[2606:4700:7::a29f:862a]:443",
+            "handshake_ms": 28,
+            "key_exchange": "X25519MLKEM768",
+            "cert_key": "ECDSA P-256",
+            "cert_fingerprint_sha256": "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db"
+          },
+          "http_versions": {
+            "http1_1": true,
+            "http2": true,
+            "http3": true,
+            "h3_advertised": true
+          }
+        }
+      ],
+      "cert_consistent": true
+    }
+  },
+  "certificates": {
+    "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96": {
+      "cn": "WE1",
+      "key": "ECDSA P-256",
+      "signature": "ECDSA-SHA384",
+      "ca": true,
+      "sans": []
+    },
+    "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d": {
+      "cn": "GTS Root R4",
+      "key": "ECDSA P-384",
+      "signature": "ECDSA-SHA384",
+      "ca": true,
+      "self_signed": true,
+      "sans": []
+    },
+    "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db": {
+      "cn": "nominet.co.uk",
+      "key": "ECDSA P-256",
+      "signature": "ECDSA-SHA256",
+      "sans": [
+        "nominet.co.uk",
+        "*.nominet.co.uk"
+      ]
+    },
+    "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7": {
+      "cn": "GTS Root R4",
+      "key": "ECDSA P-384",
+      "signature": "SHA256-RSA",
+      "ca": true,
+      "sans": []
+    }
+  },
+  "chains": {
+    "8478b6eb3d4bcf93": {
+      "served": [
+        "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db",
+        "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+      ],
+      "verified": [
+        "3fe1de12120adb9c44908ce7a92533837e023c86b00af99b21d8fd29248ec4db",
+        "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d"
+      ]
+    }
+  },
+  "mail": {
+    "dmarc": {
+      "present": true,
+      "unresolved": false,
+      "policy": "reject",
+      "subdomain_policy": "reject",
+      "pct": 100,
+      "rua": true,
+      "records": 1,
+      "problems": []
+    },
+    "spf": {
+      "records": 1,
+      "lookups": 0,
+      "void_lookups": 0,
+      "txt_answer_octets": 104,
+      "all": "-all",
+      "includes": [],
+      "problems": []
+    },
+    "mx": [],
+    "dkim": {
+      "wildcard": true,
+      "selectors_probed": [
+        "google",
+        "selector1",
+        "selector2",
+        "default",
+        "k1",
+        "s1",
+        "mail",
+        "dkim"
+      ],
+      "selectors_found": [],
+      "revoked": [],
+      "keys": [],
+      "dangling": []
+    },
+    "mta_sts": {
+      "record": false,
+      "mx": [],
+      "policy_ok": false,
+      "mx_covered": false
+    },
+    "tls_rpt": false
+  },
+  "nameservers": {
+    "count": 2,
+    "servers": [
+      {
+        "name": "curt.ns.cloudflare.com.",
+        "ip": "108.162.193.94",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "curt.ns.cloudflare.com.",
+        "ip": "172.64.33.94",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "curt.ns.cloudflare.com.",
+        "ip": "173.245.59.94",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "curt.ns.cloudflare.com.",
+        "ip": "2606:4700:58::adf5:3b5e",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "curt.ns.cloudflare.com.",
+        "ip": "2803:f800:50::6ca2:c15e",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "curt.ns.cloudflare.com.",
+        "ip": "2a06:98c1:50::ac40:215e",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "dee.ns.cloudflare.com.",
+        "ip": "108.162.192.93",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "dee.ns.cloudflare.com.",
+        "ip": "172.64.32.93",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "dee.ns.cloudflare.com.",
+        "ip": "173.245.58.93",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "dee.ns.cloudflare.com.",
+        "ip": "2606:4700:50::adf5:3a5d",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "dee.ns.cloudflare.com.",
+        "ip": "2803:f800:50::6ca2:c05d",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      },
+      {
+        "name": "dee.ns.cloudflare.com.",
+        "ip": "2a06:98c1:50::ac40:205d",
+        "aa": true,
+        "rcode": "NOERROR",
+        "serial": 2421551529,
+        "tcp": true,
+        "edns": true
+      }
+    ],
+    "serials_consistent": true,
+    "ipv4_prefixes_24": 6,
+    "ipv6_prefixes_48": 4,
+    "glue": {
+      "required": [],
+      "missing": [],
+      "mismatch": []
+    },
+    "ns_domains": [
+      "cloudflare.com"
+    ],
+    "ns_cname": [],
+    "unresolvable": [],
+    "unresolved": []
+  },
+  "caa": {
+    "hosts": {
+      "apex": {
+        "published": [],
+        "effective": [],
+        "issuer": "Google Trust Services",
+        "permitted": true,
+        "note": "no CAA records; any CA may issue"
+      },
+      "www": {
+        "published": [],
+        "effective": [],
+        "issuer": "Google Trust Services",
+        "permitted": true,
+        "note": "no CAA records; any CA may issue"
+      }
+    }
+  },
+  "tlsa": {
+    "apex": [],
+    "www": [],
+    "signed": true,
+    "result": "none"
+  },
+  "wildcard": {
+    "status": "absent",
+    "determined_by": "the random name yuoivhzkexrk is denied",
+    "probes": [
+      {
+        "label": "yuoivhzkexrk",
+        "status": "denied",
+        "addresses": []
+      }
+    ],
+    "addresses": [],
+    "consistent": null,
+    "www_via_wildcard": false
+  },
+  "rdap": {
+    "domain": "nominet.co.uk",
+    "registered": true,
+    "registry": {
+      "url": "https://rdap.nominet.uk/uk/domain/nominet.co.uk",
+      "status": [
+        "server delete prohibited",
+        "server transfer prohibited",
+        "server update prohibited"
+      ]
+    },
+    "registrar": {
+      "name": "Nominet UK"
+    }
+  },
+  "crypto": {
+    "web": {
+      "tls_versions": [
+        "TLS 1.3"
+      ],
+      "ciphers": [
+        "TLS_AES_128_GCM_SHA256"
+      ],
+      "key_exchange": [
+        "X25519MLKEM768"
+      ],
+      "pq_key_exchange": true,
+      "mlkem1024": false,
+      "static_rsa_kex": false,
+      "leaf_keys": [
+        "ECDSA P-256"
+      ],
+      "chain_keys": [
+        "ECDSA P-256",
+        "ECDSA P-384"
+      ],
+      "anchor_keys": [
+        "ECDSA P-384"
+      ],
+      "signatures": [
+        "ECDSA-SHA256",
+        "ECDSA-SHA384",
+        "SHA256-RSA"
+      ]
+    },
+    "quic": {
+      "key_exchange": [
+        "X25519MLKEM768"
+      ],
+      "pq_key_exchange": true,
+      "leaf_keys": [
+        "ECDSA P-256"
+      ]
+    },
+    "dnssec": {
+      "zone": [
+        "ECDSAP256SHA256"
+      ],
+      "ancestors": [
+        "RSASHA256 2048"
+      ],
+      "ds_digests": [
+        "SHA-256"
+      ],
+      "complete": true
+    },
+    "dkim": {
+      "keys": []
+    }
+  },
+  "hsts_preload": "absent",
+  "errors": [],
+  "warnings": [
+    "apex 2a01:618:8009:0:91a:97c:7a3:922c: HTTP on 80 answers but HTTPS on 443 does not (timeout)",
+    "apex: http://nominet.co.uk/ answered differently within one run: 301 -\u003e https://nominet.co.uk/ (3 of 4); 301 -\u003e https://www.nominet.uk/ (1 of 4)",
+    "the zone answers every _domainkey selector (wildcard), so no selector could be verified"
+  ],
+  "findings": [
+    {
+      "code": "mx_absent",
+      "severity": "info",
+      "host": "apex",
+      "message": "apex has no MX records"
+    },
+    {
+      "code": "https_unreachable",
+      "severity": "warn",
+      "host": "apex",
+      "message": "apex 2a01:618:8009:0:91a:97c:7a3:922c: HTTP on 80 answers but HTTPS on 443 does not (timeout)"
+    },
+    {
+      "code": "quic_partial",
+      "severity": "info",
+      "host": "apex",
+      "message": "apex 2a01:618:8009:0:91a:97c:7a3:922c: QUIC/h3 works on another probed address of this host but not here"
+    },
+    {
+      "code": "tls_legacy_versions",
+      "severity": "info",
+      "host": "apex",
+      "message": "apex: TLS 1.0/1.1 still accepted on 3 of 3 addresses"
+    },
+    {
+      "code": "tls_legacy_versions",
+      "severity": "info",
+      "host": "www",
+      "message": "www: TLS 1.0/1.1 still accepted on 4 of 4 addresses"
+    },
+    {
+      "code": "hsts_short_max_age",
+      "severity": "info",
+      "host": "apex",
+      "message": "apex: HSTS max-age 0 is under 180 days"
+    },
+    {
+      "code": "hsts_short_max_age",
+      "severity": "info",
+      "host": "www",
+      "message": "www: HSTS max-age 0 is under 180 days"
+    },
+    {
+      "code": "http_response_inconsistent",
+      "severity": "warn",
+      "host": "apex",
+      "message": "apex: http://nominet.co.uk/ answered differently within one run: 301 -\u003e https://nominet.co.uk/ (3 of 4); 301 -\u003e https://www.nominet.uk/ (1 of 4)"
+    },
+    {
+      "code": "dkim_wildcard",
+      "severity": "warn",
+      "host": "",
+      "message": "the zone answers every _domainkey selector (wildcard), so no selector could be verified"
+    },
+    {
+      "code": "mta_sts_absent",
+      "severity": "info",
+      "host": "",
+      "message": "no MTA-STS record (_mta-sts)"
+    },
+    {
+      "code": "tls_rpt_absent",
+      "severity": "info",
+      "host": "",
+      "message": "no TLS-RPT record (_smtp._tls)"
+    },
+    {
+      "code": "ns_single_domain",
+      "severity": "info",
+      "host": "",
+      "message": "every nameserver is named under cloudflare.com"
+    },
+    {
+      "code": "caa_absent",
+      "severity": "info",
+      "host": "",
+      "message": "no CAA records: any certificate authority may issue for the domain"
+    }
+  ],
+  "ok": true,
+  "elapsed_ms": 2149
+}
