@@ -224,11 +224,15 @@ The domain may be given as a U-label (`münchen.de`) or an A-label
      key type (ECDSA or Ed25519 when the main leaf is RSA, RSA otherwise),
      with `other_key_cert_fingerprint`. The question is put in TLS 1.2,
      where the cipher suite names the certificate key type, so it is null
-     for a server that speaks only TLS 1.3.
+     for a server that speaks only TLS 1.3, and for one that closes the
+     connection without an alert when nothing else showed TLS 1.2
+     working: that refusal does not say which of the two it is.
    - `mlkem1024`: a TLS 1.3 handshake offering only the ML-KEM-1024 groups
      (SecP384r1MLKEM1024, MLKEM1024) completes; `mlkem1024_group` names the
      group chosen. A server without TLS 1.3 has no ML-KEM group, so its
-     refusal is false.
+     refusal is false. Some servers send no reply at all to a handshake
+     that offers no group they know (CloudFront, measured 2026-12-02);
+     that is null, and takes the full timeout.
 
    `key_exchange` is the group the main handshake agreed on, by its IANA
    name (`X25519MLKEM768`, `x25519`, `secp256r1`); the probe offers the
