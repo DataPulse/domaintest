@@ -123,9 +123,12 @@ func TestIntegration_TXTOnlyNameIsHealthy(t *testing.T) {
 }
 
 func TestIntegration_HostInsideZone(t *testing.T) {
-	cfg := integrationConfig(t, "aelcs-com.mail.protection.outlook.com")
+	// Microsoft's own inbound mail host: a customer's host under this zone
+	// exists only while that customer's tenant does.
+	cfg := integrationConfig(t, "microsoft-com.mail.protection.outlook.com")
 	rep := run(context.Background(), cfg, execRunner{}, &netDialer{})
 	check(t, "not a zone", rep.NotAZone, true)
+	check(t, "enclosing zone", rep.EnclosingZone, "mail.protection.outlook.com")
 	check(t, "delegation", rep.Delegation.Status, DelegationNotAZone)
 	check(t, "warned", contains(notes(rep), "not a zone apex"), true)
 }
