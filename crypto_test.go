@@ -175,8 +175,13 @@ func TestProbeVariants(t *testing.T) {
 	check(t, "1.3 only: static RSA refused", res.StaticRSAKex, boolPtr(false))
 	check(t, "1.3 only: ML-KEM-1024 accepted", res.MLKEM1024, boolPtr(true))
 
-	// TLS 1.2 at most: no ML-KEM group exists below TLS 1.3.
-	only12 := variantServer(t, d, "192.0.2.24", &tls.Config{Certificates: []tls.Certificate{ec}, MinVersion: tls.VersionTLS12, MaxVersion: tls.VersionTLS12})
+	// TLS 1.2 at most: no ML-KEM group exists below TLS 1.3. The server
+	// names its one group: which of several a Go TLS 1.2 server picks
+	// depends on the Go release (X25519 to 1.27.4, P-384 from 1.27.5).
+	only12 := variantServer(t, d, "192.0.2.24", &tls.Config{
+		Certificates: []tls.Certificate{ec}, MinVersion: tls.VersionTLS12, MaxVersion: tls.VersionTLS12,
+		CurvePreferences: []tls.CurveID{tls.X25519},
+	})
 	res = probeMain(t, d, only12, host)
 	check(t, "1.2 only: version", res.Version, "TLS 1.2")
 	check(t, "1.2 only: classical group", res.KeyExchange, "x25519")
